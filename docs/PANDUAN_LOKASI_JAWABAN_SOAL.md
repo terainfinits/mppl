@@ -1,6 +1,6 @@
 # Panduan Lokasi Jawaban Soal — VokasiLink Indonesia (Varian G)
 
-Dokumen ini memetakan **seluruh 10 soal utama (50 subsoal a–e)** beserta artefak wajib pada [Varian_G_VokasiLink_Indonesia.docx](file:///d:/t3s5/mppl/minggu-16-mppl/Varian_G_VokasiLink_Indonesia.docx) ke lokasi tepatnya di folder `docs/`, file Word `.docx`, jadwal ProjectLibre `.pod`, slide presentasi `.pptx`, dan implementasi nyata di aplikasi `app/`.
+Dokumen ini memetakan **seluruh 10 soal utama (50 subsoal a–e)** beserta artefak wajib pada [Varian_G_VokasiLink_Indonesia.docx](../Varian_G_VokasiLink_Indonesia.docx) ke lokasi tepatnya di folder `docs/`, file Word `.docx`, jadwal ProjectLibre `.pod`, slide presentasi `.pptx`, dan implementasi nyata di aplikasi `app/`.
 
 ---
 
@@ -8,33 +8,35 @@ Dokumen ini memetakan **seluruh 10 soal utama (50 subsoal a–e)** beserta artef
 
 | Jenis Deliverable | Lokasi File | Keterangan |
 | :--- | :--- | :--- |
-| **Dokumen Word Siap Kumpul (`.docx`)** | [VokasiLink_IPMP_Varian_G.docx](file:///d:/t3s5/mppl/minggu-16-mppl/docs/VokasiLink_IPMP_Varian_G.docx) | Gabungan utuh Ringkasan Eksekutif + Soal 1–10 (540 paragraf, 57 tabel/callout) |
-| **Dokumen Markdown Gabungan (`.md`)** | [VokasiLink_IPMP_Lengkap.md](file:///d:/t3s5/mppl/minggu-16-mppl/docs/VokasiLink_IPMP_Lengkap.md) | Versi Markdown penuh lengkap dengan Daftar Isi & diagram Mermaid |
-| **Slide Presentasi Sidang/Board (`.pptx`)** | [VokasiLink_Presentasi_Varian_G.pptx](file:///d:/t3s5/mppl/minggu-16-mppl/docs/VokasiLink_Presentasi_Varian_G.pptx) | 16 slide eksekutif 16:9 mencakup Soal 1–10 + Demo Aplikasi + Jadwal CPM |
-| **Jadwal Native ProjectLibre (`.pod`)** | [VokasiLink_Schedule_ProjectLibre.pod](file:///d:/t3s5/mppl/minggu-16-mppl/docs/VokasiLink_Schedule_ProjectLibre.pod) | Format biner asli ProjectLibre 1.9.8 (32 minggu, 23 WBS, 9 resource, Rp1,5 M) |
-| **Jadwal Pertukaran Terbuka (`.xml`)** | [VokasiLink_Schedule_ProjectLibre.xml](file:///d:/t3s5/mppl/minggu-16-mppl/docs/VokasiLink_Schedule_ProjectLibre.xml) | Format MSPDI XML (kompatibel MS Project & ProjectLibre) |
-| **Ringkasan Eksekutif & Asumsi Lintas Soal** | [00_Executive_Summary_dan_Asumsi.md](file:///d:/t3s5/mppl/minggu-16-mppl/docs/00_Executive_Summary_dan_Asumsi.md) | Tabel kunci konsistensi angka lintas Soal 1–10, asumsi, sumber data & trade-off |
-| **Skenario Demo 10 POV & Keamanan** | [SKENARIO_DEMO_LENGKAP.md](file:///d:/t3s5/mppl/minggu-16-mppl/docs/SKENARIO_DEMO_LENGKAP.md) | Panduan langkah demi langkah 10 skenario demo kelas + 7 uji keamanan/kualitas |
-| **Panduan Teknis Koneksi HP Android** | [DEMO_GUIDE.md](file:///d:/t3s5/mppl/minggu-16-mppl/app/DEMO_GUIDE.md) | Setup server laptop + Mode A (HTTPS Tunnel) & Mode B (LAN Offline) + daftar PIN |
+| **Dokumen Word IPMP Siap Kumpul (`.docx`)** | [VokasiLink_IPMP_Varian_G.docx](./VokasiLink_IPMP_Varian_G.docx) | Gabungan utuh Document Control, Executive Summary, Project Charter Formal + Soal 1–10 (Standar Marchewka 5th ed. & PMBOK) |
+| **Dokumen Word DPPL / SDD Baru (`.docx`)** | [VokasiLink_DPPL_SDD_Varian_G.docx](./VokasiLink_DPPL_SDD_Varian_G.docx) | Dokumen Perancangan Perangkat Lunak (IEEE 1016): Arsitektur, ERD 7 Tabel + IndexedDB, Komponen, Kontrak REST API, Sequence Diagram, UI & Traceability |
+| **Dokumen Markdown DPPL / SDD (`.md`)** | [DPPL_SDD_VokasiLink.md](./DPPL_SDD_VokasiLink.md) | Versi Markdown penuh DPPL / Software Design Document lengkap dengan diagram Mermaid |
+| **Dokumen Markdown Gabungan (`.md`)** | [VokasiLink_IPMP_Lengkap.md](./VokasiLink_IPMP_Lengkap.md) | Versi Markdown penuh lengkap dengan Daftar Isi & diagram Mermaid |
+| **Slide Presentasi Sidang/Board (`.pptx`)** | [VokasiLink_Presentasi_Varian_G.pptx](./VokasiLink_Presentasi_Varian_G.pptx) | 16 slide eksekutif 16:9 mencakup Soal 1–10 + Demo Aplikasi + Jadwal CPM |
+| **Jadwal Native ProjectLibre (`.pod`)** | [VokasiLink_Schedule_ProjectLibre.pod](./VokasiLink_Schedule_ProjectLibre.pod) | Format biner asli ProjectLibre 1.9.8 (32 minggu, 23 WBS, 9 resource, Rp1,5 M) |
+| **Jadwal Pertukaran Terbuka (`.xml`)** | [VokasiLink_Schedule_ProjectLibre.xml](./VokasiLink_Schedule_ProjectLibre.xml) | Format MSPDI XML (kompatibel MS Project & ProjectLibre) |
+| **Ringkasan Eksekutif & Asumsi Lintas Soal** | [00_Executive_Summary_dan_Asumsi.md](./00_Executive_Summary_dan_Asumsi.md) | Tabel kunci konsistensi angka lintas Soal 1–10, asumsi, sumber data & trade-off |
+| **Skenario Demo 10 POV & Keamanan** | [SKENARIO_DEMO_LENGKAP.md](./SKENARIO_DEMO_LENGKAP.md) | Panduan langkah demi langkah 10 skenario demo kelas + 7 uji keamanan/kualitas |
+| **Panduan Teknis Koneksi HP Android** | [DEMO_GUIDE.md](../app/DEMO_GUIDE.md) | Setup server laptop + Mode A (HTTPS Tunnel) & Mode B (LAN Offline) + daftar PIN |
 
 ---
 
 ## Peta Lokasi Jawaban per Soal & Subsoal (50 / 50 Subsoal)
 
 ### Soal 1 — MOV dan Project Initiation (Bobot 10%)
-- **File Modular:** [01_MOV_dan_Project_Initiation.md](file:///d:/t3s5/mppl/minggu-16-mppl/docs/01_MOV_dan_Project_Initiation.md) | **Slide PPT:** Slide 3
+- **File Modular:** [01_MOV_dan_Project_Initiation.md](./01_MOV_dan_Project_Initiation.md) | **Slide PPT:** Slide 3
 - **Subsoal:**
   - **1a** *(Prioritas 5 area dampak Marchewka)* → Bagian `## 1a. Prioritas Dampak Organisasi`
   - **1b** *(Rumusan MOV SMK & Vokasi Tinggi)* → Bagian `## 1b. Rumusan Measurable Organizational Value (MOV)`
   - **1c** *(Matriks indikator, denominator, baseline, target, waktu, owner)* → Bagian `## 1c. Matriks Indikator MOV`
-  - **1d** *(Kohort 3/6/12/24 bln: nonrespons, informal, kerja sambil studi, anti hitung ganda)* → Bagian `## 1d. Rancangan Pengukuran Kohort Berulang` + Implementasi di [TracerForm.tsx](file:///d:/t3s5/mppl/minggu-16-mppl/app/client/src/components/TracerForm.tsx) (`S1–S7` eksklusif)
+  - **1d** *(Kohort 3/6/12/24 bln: nonrespons, informal, kerja sambil studi, anti hitung ganda)* → Bagian `## 1d. Rancangan Pengukuran Kohort Berulang` + Implementasi di [TracerForm.tsx](../app/client/src/components/TracerForm.tsx) (`S1–S7` eksklusif)
   - **1e** *(Membedakan kontribusi platform & intervensi dari ekonomi eksternal — DiD)* → Bagian `## 1e. Membedakan Kontribusi Platform & Intervensi`
 - **Artefak Wajib:** MOV Statement (`1b`), Matriks Pengukuran (`1c`), Rancangan Evaluasi Manfaat (`1d–1e`).
 
 ---
 
 ### Soal 2 — Business Case dan Alternatif (Bobot 10%)
-- **File Modular:** [02_Business_Case_dan_Alternatif.md](file:///d:/t3s5/mppl/minggu-16-mppl/docs/02_Business_Case_dan_Alternatif.md) | **Slide PPT:** Slide 4
+- **File Modular:** [02_Business_Case_dan_Alternatif.md](./02_Business_Case_dan_Alternatif.md) | **Slide PPT:** Slide 4
 - **Subsoal:**
   - **2a** *(Kriteria berbasis MOV, interoperabilitas, akses & keberlanjutan)* → Bagian `## 2a. Kriteria Evaluasi`
   - **2b** *(Weighted Scoring Model 4 alternatif)* → Bagian `## 2b. Weighted Scoring Model` *(Alt 3 Open Source skor tertinggi: **89,40**)*
@@ -46,19 +48,19 @@ Dokumen ini memetakan **seluruh 10 soal utama (50 subsoal a–e)** beserta artef
 ---
 
 ### Soal 3 — Stakeholder dan Governance (Bobot 10%)
-- **File Modular:** [03_Stakeholder_dan_Governance.md](file:///d:/t3s5/mppl/minggu-16-mppl/docs/03_Stakeholder_dan_Governance.md) | **Slide PPT:** Slide 5
+- **File Modular:** [03_Stakeholder_dan_Governance.md](./03_Stakeholder_dan_Governance.md) | **Slide PPT:** Slide 5
 - **Subsoal:**
   - **3a** *(Stakeholder Register 12 kelompok & Power–Interest Matrix)* → Bagian `## 3a. Stakeholder Register dan Power–Interest Matrix`
   - **3b** *(Engagement Plan konsumen informasi & mitra)* → Bagian `## 3b. Strategi Engagement`
   - **3c** *(Project Board, kewenangan & RACI)* → Bagian `## 3c. Struktur Project Board, Kewenangan, dan Matriks RACI`
   - **3d** *(Konflik kepentingan, validasi informasi publik & mekanisme keberatan SLA 14 hr)* → Bagian `## 3d. Pengaturan Konflik Kepentingan, Validasi & Keberatan`
-  - **3e** *(Pemisahan kewenangan PM vs Board vs Pejabat Penentu Insentif)* → Bagian `## 3e. Pemisahan Tegas Kewenangan` + Implementasi *Human-in-the-Loop Gate* di [incentives.js](file:///d:/t3s5/mppl/minggu-16-mppl/app/server/routes/incentives.js)
+  - **3e** *(Pemisahan kewenangan PM vs Board vs Pejabat Penentu Insentif)* → Bagian `## 3e. Pemisahan Tegas Kewenangan` + Implementasi *Human-in-the-Loop Gate* di [incentives.js](../app/server/routes/incentives.js)
 - **Artefak Wajib:** Stakeholder Register & Engagement Plan (`3a–3b`), Governance & RACI (`3c–3e`).
 
 ---
 
 ### Soal 4 — Integrasi PLC, SDLC dan LLC (Bobot 15% — Tertinggi)
-- **File Modular:** [04_Integrasi_PLC_SDLC_LLC.md](file:///d:/t3s5/mppl/minggu-16-mppl/docs/04_Integrasi_PLC_SDLC_LLC.md) | **Slide PPT:** Slide 6
+- **File Modular:** [04_Integrasi_PLC_SDLC_LLC.md](./04_Integrasi_PLC_SDLC_LLC.md) | **Slide PPT:** Slide 6
 - **Subsoal:**
   - **4a** *(PLC 5 fase Marchewka & pilihan Hybrid Iterative–Incremental SDLC + Diagram)* → Bagian `## 4a. Perancangan PLC & Pemilihan Pendekatan SDLC`
   - **4b** *(Rencana 3 Iterasi: hipotesis, tujuan, deliverable, A/D/C/T, acceptance criteria)* → Bagian `## 4b. Rencana Tiga Iterasi`
@@ -70,20 +72,20 @@ Dokumen ini memetakan **seluruh 10 soal utama (50 subsoal a–e)** beserta artef
 ---
 
 ### Soal 5 — Scope dan Arsitektur (Bobot 10%)
-- **File Modular:** [05_Scope_dan_Arsitektur.md](file:///d:/t3s5/mppl/minggu-16-mppl/docs/05_Scope_dan_Arsitektur.md) | **Slide PPT:** Slide 7 & Slide 13
+- **File Modular:** [05_Scope_dan_Arsitektur.md](./05_Scope_dan_Arsitektur.md) | **Slide PPT:** Slide 7 & Slide 13
 - **Subsoal:**
   - **5a** *(Penurunan objectives & kebutuhan dari MOV)* → Bagian `## 5a. Penurunan Project Objectives`
   - **5b** *(Prioritisasi MoSCoW & In/Out of Scope)* → Bagian `## 5b. Prioritisasi MoSCoW`
   - **5c** *(ADR-01 s.d. ADR-04: terpusat/federatif, API/batch, online/offline PWA, dashboard RBAC)* → Bagian `## 5c. Perbandingan Arsitektur & ADR` + Implementasi penuh di `app/`
-  - **5d** *(Cohort ID HMAC pseudonim, SKKNI/KBJI, kualitas data, privasi UU PDP & data anak)* → Bagian `## 5d. Identitas Kohort, Pemetaan Kompetensi & Privasi` + Implementasi di [privacy.js](file:///d:/t3s5/mppl/minggu-16-mppl/app/server/privacy.js) & [auth.js](file:///d:/t3s5/mppl/minggu-16-mppl/app/server/auth.js)
+  - **5d** *(Cohort ID HMAC pseudonim, SKKNI/KBJI, kualitas data, privasi UU PDP & data anak)* → Bagian `## 5d. Identitas Kohort, Pemetaan Kompetensi & Privasi` + Implementasi di [privacy.js](../app/server/privacy.js) & [auth.js](../app/server/auth.js)
   - **5e** *(Trade-off biaya/jadwal/risiko & Requirements Traceability Matrix)* → Bagian `## 5e. Analisis Trade-Off & RTM`
 - **Artefak Wajib:** Scope Statement (`5a–5b`), ADR & Diagram (`5c–5d`), RTM (`5e`).
 
 ---
 
 ### Soal 6 — WBS, Jadwal dan Anggaran (Bobot 10%)
-- **File Modular:** [06_WBS_Jadwal_dan_Anggaran.md](file:///d:/t3s5/mppl/minggu-16-mppl/docs/06_WBS_Jadwal_dan_Anggaran.md) | **Slide PPT:** Slide 8
-- **File ProjectLibre:** [VokasiLink_Schedule_ProjectLibre.pod](file:///d:/t3s5/mppl/minggu-16-mppl/docs/VokasiLink_Schedule_ProjectLibre.pod) & `.xml`
+- **File Modular:** [06_WBS_Jadwal_dan_Anggaran.md](./06_WBS_Jadwal_dan_Anggaran.md) | **Slide PPT:** Slide 8
+- **File ProjectLibre:** [VokasiLink_Schedule_ProjectLibre.pod](./VokasiLink_Schedule_ProjectLibre.pod) & `.xml`
 - **Subsoal:**
   - **6a** *(Deliverable-oriented WBS 100% Rule & WBS Dictionary)* → Bagian `## 6a. Deliverable-Oriented WBS`
   - **6b & 6c** *(Aktivitas, durasi, dependensi, milestone, SDM, perhitungan CPM & Float)* → Bagian `## 6b & 6c. Daftar Aktivitas, CPM & Float` *(Jalur kritis `A–B–C–E–G–J–K–L–M` = 32 mgg)*
@@ -94,7 +96,7 @@ Dokumen ini memetakan **seluruh 10 soal utama (50 subsoal a–e)** beserta artef
 ---
 
 ### Soal 7 — Tim dan Komunikasi (Bobot 10%)
-- **File Modular:** [07_Tim_dan_Komunikasi.md](file:///d:/t3s5/mppl/minggu-16-mppl/docs/07_Tim_dan_Komunikasi.md) | **Slide PPT:** Slide 9
+- **File Modular:** [07_Tim_dan_Komunikasi.md](./07_Tim_dan_Komunikasi.md) | **Slide PPT:** Slide 9
 - **Subsoal:**
   - **7a** *(Tim inti maks. 8 orang, kompetensi & alokasi FTE)* → Bagian `## 7a. Struktur Tim Inti`
   - **7b** *(Kompetensi internal vs eksternal)* → Bagian `## 7b. Pemetaan Kompetensi Internal vs Eksternal`
@@ -106,19 +108,19 @@ Dokumen ini memetakan **seluruh 10 soal utama (50 subsoal a–e)** beserta artef
 ---
 
 ### Soal 8 — Risiko, Kualitas dan Pengadaan (Bobot 10%)
-- **File Modular:** [08_Risiko_Kualitas_dan_Pengadaan.md](file:///d:/t3s5/mppl/minggu-16-mppl/docs/08_Risiko_Kualitas_dan_Pengadaan.md) | **Slide PPT:** Slide 10
+- **File Modular:** [08_Risiko_Kualitas_dan_Pengadaan.md](./08_Risiko_Kualitas_dan_Pengadaan.md) | **Slide PPT:** Slide 10
 - **Subsoal:**
   - **8a** *(14 Risiko teknis & nonteknis + Probability–Impact Matrix)* → Bagian `## 8a. Risk Register dan Probability–Impact Matrix`
   - **8b** *(Klasifikasi risiko: pembelajaran vs kontrol teknis vs perubahan organisasi)* → Bagian `## 8b. Klasifikasi Risiko`
-  - **8c** *(Quality Plan: software, data, & small-sample guard `n < 30` + Wilson 95% CI)* → Bagian `## 8c. Quality Management Plan` + Implementasi di [catalog.js](file:///d:/t3s5/mppl/minggu-16-mppl/app/server/routes/catalog.js)
+  - **8c** *(Quality Plan: software, data, & small-sample guard `n < 30` + Wilson 95% CI)* → Bagian `## 8c. Quality Management Plan` + Implementasi di [catalog.js](../app/server/routes/catalog.js)
   - **8d** *(Kriteria vendor, kontrak FFP-Milestone & T&M NTE, penerimaan BAST)* → Bagian `## 8d. Rencana Pengadaan`
-  - **8e** *(Portabilitas data CSV/JSON/SQL, dokumentasi & Vendor Exit Drill)* → Bagian `## 8e. Portabilitas Data & Vendor Exit Strategy` + Implementasi di [transfer.js](file:///d:/t3s5/mppl/minggu-16-mppl/app/server/routes/transfer.js)
+  - **8e** *(Portabilitas data CSV/JSON/SQL, dokumentasi & Vendor Exit Drill)* → Bagian `## 8e. Portabilitas Data & Vendor Exit Strategy` + Implementasi di [transfer.js](../app/server/routes/transfer.js)
 - **Artefak Wajib:** Risk Register & P-I Matrix (`8a–8b`), Quality Plan (`8c`), Procurement & Exit Plan (`8d–8e`).
 
 ---
 
 ### Soal 9 — Pengendalian dan Perubahan (Bobot 10%)
-- **File Modular:** [09_Pengendalian_dan_Perubahan.md](file:///d:/t3s5/mppl/minggu-16-mppl/docs/09_Pengendalian_dan_Perubahan.md) | **Slide PPT:** Slide 11
+- **File Modular:** [09_Pengendalian_dan_Perubahan.md](./09_Pengendalian_dan_Perubahan.md) | **Slide PPT:** Slide 11
 - **Subsoal:**
   - **9a** *(EVM Bulan 4: CV −Rp140 jt, SV −Rp210 jt, CPI 0,794, SPI 0,720, TCPI 1,17, EAC 3 skenario, VAC)* → Bagian `## 9a. Perhitungan Earned Value Management (EVM)`
   - **9b** *(Interpretasi kinerja & hasil pilot Bl. 4 terhadap MOV)* → Bagian `## 9b. Interpretasi Kinerja Proyek dan Hasil Pilot`
@@ -130,7 +132,7 @@ Dokumen ini memetakan **seluruh 10 soal utama (50 subsoal a–e)** beserta artef
 ---
 
 ### Soal 10 — Penutupan dan Evaluasi Manfaat (Bobot 5%)
-- **File Modular:** [10_Penutupan_dan_Evaluasi_Manfaat.md](file:///d:/t3s5/mppl/minggu-16-mppl/docs/10_Penutupan_dan_Evaluasi_Manfaat.md) | **Slide PPT:** Slide 12
+- **File Modular:** [10_Penutupan_dan_Evaluasi_Manfaat.md](./10_Penutupan_dan_Evaluasi_Manfaat.md) | **Slide PPT:** Slide 12
 - **Subsoal:**
   - **10a** *(Evaluasi hasil T+6/T+12 terhadap MOV + efek pergeseran komposisi 55%→75%)* → Bagian `## 10a. Evaluasi Hasil terhadap MOV Soal 1`
   - **10b** *(Project Management Success vs Product Success vs Organizational Value)* → Bagian `## 10b. Pemisahan Tiga Tingkat Keberhasilan`

@@ -4,7 +4,7 @@ Dokumen ini adalah panduan praktik langsung untuk mendemokan seluruh sudut panda
 
 > **Persiapan Cepat Sebelum Mulai:**
 > 1. Jalankan server di PowerShell: `cd d:\t3s5\mppl\minggu-16-mppl\app` lalu `node server/index.js`.
-> 2. Buka `http://localhost:3000` di Laptop Proyektor (dan hubungkan HP Android via **Mode A: HTTPS Tunnel** atau **Mode B: LAN Offline** — lihat detail di [DEMO_GUIDE.md](file:///d:/t3s5/mppl/minggu-16-mppl/app/DEMO_GUIDE.md)).
+> 2. Buka `http://localhost:3000` di Laptop Proyektor (dan hubungkan HP Android via **Mode A: HTTPS Tunnel** atau **Mode B: LAN Offline** — lihat detail di [DEMO_GUIDE.md](../app/DEMO_GUIDE.md)).
 > 3. **PIN seluruh akun demo:** `123456` *(khusus `calon_siswa` tanpa PIN)*.
 
 ---
@@ -129,4 +129,4 @@ Skenario-skenario ini adalah **senjata pamungkas saat sesi tanya-jawab dosen MPP
 | **10D** | **Resolusi Konflik Versi (Offline vs Server)** | Di **Sync Center** (saat online), pada salah satu record Tracer berstatus `TERSINKRON ✓`, klik **`Uji Konflik`** → lalu klik **`Sinkronkan Sekarang`**. | Muncul kartu perbandingan sisi-ke-sisi (**Versi Lokal HP** vs **Versi Server Pusat**) dengan tombol sadar: **`Pertahankan Versi HP`** atau **`Gunakan Versi Server`**. |
 | **10E** | **Uji Anti-Duplikat (*Idempotency*)** | Di **Sync Center**, setelah data tersinkron, klik **`Uji Kirim Ulang (Anti-Duplikat)`**. | Banner hijau: **`0 baru masuk, X duplikat dicegah (idempoten)`** — data tidak pernah dobel meski sinyal putus-nyambung. |
 | **10F** | **Portabilitas Data (*Zero Vendor Lock-In*)** | Di **Dashboard Pusat**, klik **`Ekspor Terbuka (.CSV)`** dan **`Ekspor Terbuka (.JSON)`**. | Mengunduh seluruh data terpseudonimisasi dalam format terbuka standar (menjawab Soal 8e). |
-| **10G** | **Jadwal Native ProjectLibre (`.pod`)** | Klik ganda [VokasiLink_Schedule_ProjectLibre.pod](file:///d:/t3s5/mppl/minggu-16-mppl/docs/VokasiLink_Schedule_ProjectLibre.pod) di desktop **ProjectLibre**. | Tampil Gantt Chart, WBS, Network Diagram, Jalur Kritis **32 minggu (`A–B–C–E–G–J–K–L–M`)**, 9 sumber daya, dan Total Cost tepat **Rp1.500.000.000**. |
+| **10G** | **Jadwal Native ProjectLibre (`.pod`)** | Klik ganda [VokasiLink_Schedule_ProjectLibre.pod](./VokasiLink_Schedule_ProjectLibre.pod) di desktop **ProjectLibre**. | Tampil Gantt Chart, WBS, Network Diagram, Jalur Kritis **32 minggu (`A–B–C–E–G–J–K–L–M`)**, 9 sumber daya, dan Total Cost tepat **Rp1.500.000.000**. |

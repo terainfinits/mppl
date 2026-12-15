@@ -47,7 +47,6 @@ Sesuai kriteria Marchewka, MOV harus **terukur (*measurable*), disepakati (*agre
 | **Usaha Aktif & Ketahanan** | **Usaha Baru Bertahan 12 Bulan** | Jumlah usaha rintisan lulusan yang masih bertransaksi/beroperasi aktif pada T+12 ÷ **Total usaha baru yang terpantau/terdaftar pada T+3/T+6** | 40% | **≥48%** *(SMK ≥45%, D1–D4 ≥52%)* | ≥55% | T+12 bln & T+24 bln | Inkubator Bisnis & Lembaga Pembiayaan |
 | **Daya Dorong Ekonomi** | **Median Pendapatan Bulanan Lulusan Bekerja** | Nilai tengah pendapatan bersih bulanan (upah + laba bersih usaha utama) dalam Rupiah nominal & **riil (disesuaikan rasio terhadap UMR kabupaten/kota)**; denominator: **lulusan bekerja/berusaha yang melaporkan pendapatan** | Rp3,2 juta | **≥Rp3,5 juta** *(SMK ≥Rp3,1 jt; D1–D4 ≥Rp4,2 jt; rasio ≥1,08× UMR)* | ≥Rp3,9 juta (riil) | T+6 bln, T+12 bln, T+24 bln | Ekonom Ketenagakerjaan & Pemda |
 | **Ekosistem Kemitraan** | **Program dengan Mitra Aktif** | Jumlah program keahlian SMK/prodi D1–D4 yang memiliki minimal 1 aktivitas nyata dalam 12 bulan (magang terstruktur, sinkronisasi kurikulum, rekrutmen, atau kelas industri — bukan sekadar MoU kertas) ÷ **Total program/prodi** | 35% | **≥65%** (akhir Bulan 8 / T+6) | ≥75% | Bulan 8 (Go-Live Pilot) & Tahunan | Koordinator Kemitraan Industri/UMKM |
-| **Adopsi & Pemahaman (Leading Indicator)** | **Tingkat Pemahaman Calon Peserta Didik** | Proporsi calon siswa/mahasiswa & orang tua yang menjawab benar ≥4 dari 5 pertanyaan skenario pilihan prodi menggunakan katalog VokasiLink ÷ **Sampel uji publik** | — *(Belum ada sistem)* | **≥85%** (Bulan 4–8) | ≥90% | Iterasi 1, 2, 3 & Pra-PPDB | QA/UX Researcher & Tim Sekolah |
 
 > **Catatan Pemisahan SMK vs Vokasi Tinggi (D1–D4):** Semua agregat konsorsium **wajib disertai disagregasi jenjang (SMK vs D1–D4) dan wilayah (Jatim, Sulsel, NTT)** karena lulusan SMK sebagian melanjutkan kuliah (*studi lanjut*) dan menghadapi UMR daerah yang jauh berbeda (misalnya UMR Surabaya vs NTT), sehingga angka gabungan tunggal dapat menutupi ketimpangan regional.
 
@@ -99,7 +98,26 @@ Perubahan makroekonomi (pertumbuhan PDB regional, panen/musim pariwisata, kenaik
 
 ---
 
+## Project Charter Formal — VokasiLink Indonesia (Standar Marchewka Bab 2 & 4)
+
+Sebagai dokumen otorisasi resmi proyek (*Project Charter*) sesuai kerangka Jack T. Marchewka, berikut adalah ringkasan mandat yang mengikat Sponsor, Project Board, dan Project Manager sejak Fase 1 (*Conceptualize & Initialize*):
+
+| Elemen Project Charter | Penetapan Resmi Proyek VokasiLink Indonesia |
+| :--- | :--- |
+| **Nama & Kode Proyek** | Platform Ekosistem Pendidikan Vokasi — **VokasiLink Indonesia** (`VLK-2026-PILOT-VG`) |
+| **Sponsor & Pemilik Manfaat** | Konsorsium Pemerintah Pusat (Ditjen Vokasi/Bappenas) & Pemda Jawa Timur, Sulawesi Selatan, dan NTT |
+| **Project Manager & Otoritas** | **Project Manager (PM)** berwenang penuh mengelola eksekusi harian, tim inti maks. 8 orang, jadwal WBS, dan pencairan *Contingency Reserve* ≤Rp50 juta. Perubahan scope, jadwal >2 minggu, atau biaya >Rp50 juta wajib disetujui **CCB / Project Board**. PM **tidak berwenang** menetapkan penerima insentif pendidikan (kewenangan mutlak Pejabat/KPA). |
+| **Pernyataan MOV Ringkas** | Pada kohort pilot (6 SMK & 3 Kampus di Jatim, Sulsel, NTT), menaikkan respons *tracer* 6 bln `55% → ≥80%`, kebekerjaan/wirausaha `62% → ≥70%`, kesesuaian kompetensi `48% → ≥58%`, mempercepat waktu tunggu kerja `5 → ≤4 bln`, ketahanan usaha 12 bln `40% → ≥48%`, median pendapatan `Rp3,2 jt → ≥Rp3,5 jt`, dan mitra aktif `35% → ≥65%`. |
+| **Pendekatan & Ruang Lingkup Utama (*In-Scope*)** | **Alternatif 3 (Kustomisasi Open Source)** dengan arsitektur *Hub-and-Spoke* terpseudonim & **Offline-First PWA Android** untuk 6 SMK + 3 Kampus pilot: Katalog Program pra-PPDB, *Tracer Study* 3/6/12/24 bln (anti hitung ganda), Portal Mitra/UMKM 60 dtk, Dashboard Kesenjangan (SKKNI/KBJI, *k-anonymity*), Pelacakan Usaha, Simulator Insentif (*Human-in-the-Loop*), dan *Batch Adapter* administratif. |
+| **Batasan Luar Lingkup (*Out-of-Scope*)** | Otomatisasi penetapan penerima anggaran tanpa pejabat; fitur prediksi AI/rekomendasi otomatis prodi (Fase 2); integrasi transaksi kredit perbankan langsung; *rollout* penuh 60 SMK & 12 Kampus dalam 8 bulan; serta anggaran intervensi pendidikan (alat praktik, beasiswa, pelatihan guru). |
+| **Durasi & Tonggak Utama (*Milestones*)** | **8 Bulan (32 Minggu: Okt–Mei)** — `M1` Charter (Mgg 2), `M2/SG-1` Arsitektur & ADR (Mgg 8), `M3/SG-2` EVM & Pilot Bl. 4 (Mgg 16), `M4/SG-3` Sync ≥98% & Analitik (Mgg 24), `M5/SG-4` Go-Live Pra-PPDB (Mgg 30), `M6` Serah Terima & Closure (Mgg 32). |
+| **Plafon Anggaran & SDM** | **BAC Rp1.500 juta** (*Cost Baseline* Rp1.350 jt + *Contingency Reserve* Rp150 jt), terpisah dari anggaran intervensi pendidikan. **Tim Inti: maks. 8 personel** (+ vendor *open-source* berbasis *milestone* & penasihat paruh waktu). |
+| **Asumsi & Risiko Kunci** | Akses API pemerintah belum dijamin di awal (dimitigasi *Dual-Mode Batch* CSV/JSON); konektivitas terbatas di NTT/Sulsel (dimitigasi PWA *offline-first*); data siswa SMK <18 th tunduk penuh pada UU PDP No. 27/2022; risiko resistensi sekolah dimitigasi embargo 14 hari & *small-sample guard* (`n < 30`). |
+| **Otorisasi / Pengesahan** | **Disetujui oleh:** Executive Sponsor (Ketua Project Board) & Perwakilan 3 Pemda — **Diterima oleh:** Project Manager VokasiLink Indonesia. |
+
+---
+
 ## Ringkasan Artefak Soal 1
-- **Artefak 1.1:** Pernyataan MOV Terintegrasi (SMK & Vokasi Tinggi) — Bagian 1b.
+- **Artefak 1.1:** Pernyataan MOV Terintegrasi (SMK & Vokasi Tinggi) & *Project Charter* Formal — Bagian 1b & Charter.
 - **Artefak 1.2:** Matriks Pengukuran Indikator MOV, Denominator, Baseline, Target & Penanggung Jawab — Bagian 1c.
 - **Artefak 1.3:** Rancangan Evaluasi Manfaat Longitudinal Kohort (3/6/12/24 bln) & Desain Kuasi-Eksperimental DiD — Bagian 1d–1e.

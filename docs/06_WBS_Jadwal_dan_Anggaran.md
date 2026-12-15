@@ -4,7 +4,7 @@
 **Acuan Marchewka:** Bab 5 (*Work Breakdown Structure*), Bab 6 (*Project Schedule & Budget — CPM, Gantt, Cost Baseline*)
 
 > **Kendala Utama:** Pilot (6 SMK + 3 Kampus di Jatim, Sulsel, NTT) harus siap sebelum siklus penerimaan peserta didik baru (PPDB SMK Mei–Juni; seleksi Kampus Vokasi Maret–Juli); kalender akademik SMK dan kampus berbeda; akses mitra/data administratif terbatas; durasi maksimal **8 bulan (32 minggu)**; anggaran maksimal **Rp1.500 juta (BAC)** dengan maksimal **8 personel inti**.  
-> **File Jadwal Interaktif:** Seluruh WBS, durasi, dependensi, sumber daya, dan anggaran di bawah ini tersedia dalam file native **ProjectLibre** [VokasiLink_Schedule_ProjectLibre.pod](file:///d:/t3s5/mppl/minggu-16-mppl/docs/VokasiLink_Schedule_ProjectLibre.pod) (serta versi standar pertukaran MS Project XML [VokasiLink_Schedule_ProjectLibre.xml](file:///d:/t3s5/mppl/minggu-16-mppl/docs/VokasiLink_Schedule_ProjectLibre.xml)).
+> **File Jadwal Interaktif:** Seluruh WBS, durasi, dependensi, sumber daya, dan anggaran di bawah ini tersedia dalam file native **ProjectLibre** [VokasiLink_Schedule_ProjectLibre.pod](./VokasiLink_Schedule_ProjectLibre.pod) (serta versi standar pertukaran MS Project XML [VokasiLink_Schedule_ProjectLibre.xml](./VokasiLink_Schedule_ProjectLibre.xml)).
 
 ---
 
@@ -187,5 +187,5 @@ Apabila proyeksi biaya (EAC) mengancam plafon Rp1.500 juta (seperti yang nyata t
 
 ## Ringkasan Artefak Soal 6
 - **Artefak 6.1:** Deliverable-Oriented WBS (100% Rule) & WBS Dictionary — Bagian 6a.
-- **Artefak 6.2:** Daftar Aktivitas, CPM Table (ES/EF/LS/LF/TF/FF), Network Diagram & Gantt Chart — Bagian 6b–6d + file native ProjectLibre [VokasiLink_Schedule_ProjectLibre.pod](file:///d:/t3s5/mppl/minggu-16-mppl/docs/VokasiLink_Schedule_ProjectLibre.pod) & [VokasiLink_Schedule_ProjectLibre.xml](file:///d:/t3s5/mppl/minggu-16-mppl/docs/VokasiLink_Schedule_ProjectLibre.xml).
+- **Artefak 6.2:** Daftar Aktivitas, CPM Table (ES/EF/LS/LF/TF/FF), Network Diagram & Gantt Chart — Bagian 6b–6d + file native ProjectLibre [VokasiLink_Schedule_ProjectLibre.pod](./VokasiLink_Schedule_ProjectLibre.pod) & [VokasiLink_Schedule_ProjectLibre.xml](./VokasiLink_Schedule_ProjectLibre.xml).
 - **Artefak 6.3:** Time-Phased Cost Baseline (PV Bl. 4 = Rp750 jt, BAC = Rp1.500 jt), Contingency Reserve & Scope Trim Protocol — Bagian 6e.

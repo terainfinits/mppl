@@ -8,6 +8,7 @@ import {
   LogOut,
   ShieldCheck,
   Lock,
+  TrendingUp,
 } from 'lucide-react';
 import {
   localDb,
@@ -40,8 +41,9 @@ import { PartnerForm } from './components/PartnerForm';
 import { ProgramCatalog } from './components/ProgramCatalog';
 import { SyncCenter } from './components/SyncCenter';
 import { ServerDashboard } from './components/ServerDashboard';
+import { IndustryDemandPanel } from './components/IndustryDemandPanel';
 
-type TabKey = 'tracer' | 'partner' | 'catalog' | 'sync' | 'dashboard';
+type TabKey = 'tracer' | 'demand' | 'partner' | 'catalog' | 'sync' | 'dashboard';
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -50,10 +52,11 @@ interface BeforeInstallPromptEvent extends Event {
 
 const ROLE_TABS: Record<UserRole, TabKey[]> = {
   PUBLIC_CANDIDATE: ['catalog'],
+  ALUMNI: ['tracer', 'catalog', 'sync'],
   PARTNER_UMKM: ['partner', 'catalog', 'sync'],
-  INSTITUTION_OPERATOR: ['tracer', 'catalog', 'sync'],
-  GOV_REGIONAL: ['dashboard', 'catalog', 'sync'],
-  GOV_CENTRAL: ['dashboard', 'catalog', 'sync'],
+  INSTITUTION_OPERATOR: ['tracer', 'demand', 'catalog', 'sync'],
+  GOV_REGIONAL: ['dashboard', 'demand', 'catalog', 'sync'],
+  GOV_CENTRAL: ['dashboard', 'demand', 'catalog', 'sync'],
 };
 
 function defaultTabForRole(role: UserRole): TabKey {
@@ -220,6 +223,7 @@ export default function App() {
     badge?: number;
   }> = [
     { key: 'tracer', label: 'Tracer Study', shortLabel: 'Tracer', icon: ClipboardList },
+    { key: 'demand', label: 'Kebutuhan Industri', shortLabel: 'Industri', icon: TrendingUp },
     { key: 'partner', label: 'Mitra / UMKM', shortLabel: 'UMKM', icon: Briefcase },
     { key: 'catalog', label: 'Katalog Prospek', shortLabel: 'Katalog', icon: BookOpen },
     {
@@ -267,6 +271,9 @@ export default function App() {
           onLoggedIn={async (session) => {
             setAuthSession(session);
             setActiveTab(defaultTabForRole(session.user.role));
+            if (navigator.onLine && !simulatedOffline) {
+              await bootstrapOfflineCache(false);
+            }
             await refreshLocalState();
           }}
         />
@@ -405,6 +412,14 @@ export default function App() {
                 isEffectiveOffline={isEffectiveOffline}
                 onSaved={refreshLocalState}
                 onGoToSync={() => setActiveTab('sync')}
+              />
+            )}
+            {activeTab === 'demand' && allowedTabs.includes('demand') && (
+              <IndustryDemandPanel
+                currentUser={authSession.user}
+                programs={programs}
+                isEffectiveOffline={isEffectiveOffline}
+                onCatalogUpdated={refreshLocalState}
               />
             )}
             {activeTab === 'partner' && allowedTabs.includes('partner') && (

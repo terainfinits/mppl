@@ -18,6 +18,10 @@ export function createDatabase(dbPath = process.env.VOKASILINK_DB_PATH || defaul
   runSafeMigrations(db);
   seedIfEmpty(db);
   seedRoster(db);
+  // Ensure seeded vacancies also have default demo contact & address
+  db.exec(
+    "UPDATE partner_vacancies SET contact_info = 'WA 0812-3400-1001 (PIC Mitra)', address = 'Sentra Usaha / Kawasan Industri ' || province WHERE contact_info = '' OR contact_info IS NULL"
+  );
   return db;
 }
 
@@ -34,6 +38,23 @@ function runSafeMigrations(db) {
   safeAlter("ALTER TABLE partner_vacancies ADD COLUMN verified_by TEXT");
   safeAlter("ALTER TABLE partner_vacancies ADD COLUMN verified_at TEXT");
   safeAlter("ALTER TABLE partner_vacancies ADD COLUMN submitted_by TEXT NOT NULL DEFAULT 'seed'");
+  safeAlter("ALTER TABLE partner_vacancies ADD COLUMN vacancy_status TEXT NOT NULL DEFAULT 'OPEN'");
+  safeAlter("ALTER TABLE partner_vacancies ADD COLUMN closed_at TEXT");
+  safeAlter("ALTER TABLE partner_vacancies ADD COLUMN closed_by TEXT");
+  safeAlter("ALTER TABLE partner_vacancies ADD COLUMN closed_reason TEXT");
+  safeAlter("ALTER TABLE partner_vacancies ADD COLUMN contact_info TEXT NOT NULL DEFAULT ''");
+  safeAlter("ALTER TABLE partner_vacancies ADD COLUMN address TEXT NOT NULL DEFAULT ''");
+  safeAlter("ALTER TABLE programs ADD COLUMN embargo_until TEXT");
+  safeAlter("ALTER TABLE programs ADD COLUMN embargo_note TEXT");
+  safeAlter("ALTER TABLE programs ADD COLUMN embargo_updated_by TEXT");
+  // Backfill demo contact & address for existing seeded vacancies that don't have one yet
+  try {
+    db.exec(
+      "UPDATE partner_vacancies SET contact_info = 'WA 0812-3400-1001 (PIC Mitra)', address = 'Sentra Usaha / Kawasan Industri ' || province WHERE contact_info = '' OR contact_info IS NULL"
+    );
+  } catch {
+    // ignore
+  }
 }
 
 function initSchema(db) {
@@ -64,6 +85,9 @@ function initSchema(db) {
       active_partners_count INTEGER NOT NULL DEFAULT 0,
       validated INTEGER NOT NULL DEFAULT 1,
       embargo_status TEXT NOT NULL DEFAULT 'PUBLISHED',
+      embargo_until TEXT,
+      embargo_note TEXT,
+      embargo_updated_by TEXT,
       summary_plain TEXT NOT NULL
     );
 
@@ -122,6 +146,12 @@ function initSchema(db) {
       verified_by TEXT,
       verified_at TEXT,
       submitted_by TEXT NOT NULL DEFAULT 'seed',
+      vacancy_status TEXT NOT NULL DEFAULT 'OPEN' CHECK(vacancy_status IN ('OPEN', 'FILLED', 'WITHDRAWN')),
+      closed_at TEXT,
+      closed_by TEXT,
+      closed_reason TEXT,
+      contact_info TEXT NOT NULL DEFAULT '',
+      address TEXT NOT NULL DEFAULT '',
       device_id TEXT NOT NULL DEFAULT 'seed',
       sync_source TEXT NOT NULL DEFAULT 'seed',
       version INTEGER NOT NULL DEFAULT 1,

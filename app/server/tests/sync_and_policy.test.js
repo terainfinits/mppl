@@ -514,3 +514,311 @@ test('11. Revoking a lost/stolen device_id immediately blocks its 90-day offline
     server.close();
   }
 });
+
+test('12. UMKM can mark own vacancy FILLED/WITHDRAWN (deducts active demand slots) & cannot close others (403)', async () => {
+  const { server, baseUrl } = await startTestServer();
+  try {
+    const umkmAuth = await loginAs(baseUrl, 'umkm_soe');
+    const opNtt = await loginAs(baseUrl, 'op_smk_ntt');
+
+    // UMKM submits a new vacancy
+    await fetch(`${baseUrl}/api/sync/push`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${umkmAuth.token}` },
+      body: JSON.stringify({
+        device_id: 'ANDR-UMKM-CLOSE',
+        partner_vacancies: [
+          {
+            client_uuid: 'vac-umkm-fill-test',
+            partner_name: 'Koperasi Pangan & Tenun Soe',
+            partner_type: 'UMKM',
+            province: 'Nusa Tenggara Timur',
+            sector: 'Pengolahan Pangan',
+            program_id: 'PRG-08',
+            skkni_skill: 'SKKNI-PANGAN-PACK-01',
+            role_title: 'Teknisi Pengemasan Kering',
+            opportunity_type: 'KERJA',
+            slots: 5,
+            contact_info: 'WA 0812-9988-7766 (Ibu Sari)',
+            address: 'Jl. Diponegoro No. 14, Soe, TTS, NTT',
+          },
+        ],
+      }),
+    });
+
+    // School approves it -> now counted in active demand
+    const rVer = await fetch(`${baseUrl}/api/vacancies/vac-umkm-fill-test/verify`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${opNtt.token}` },
+      body: JSON.stringify({ decision: 'VERIFIED' }),
+    });
+    assert.equal(rVer.status, 200);
+
+    const sumBefore = await (await fetch(`${baseUrl}/api/dashboard/summary`)).json();
+    const nttFoodBefore = sumBefore.demand_by_sector.find(
+      (d) => d.province === 'Nusa Tenggara Timur' && d.sector === 'Pengolahan Pangan'
+    );
+    assert.ok(nttFoodBefore && nttFoodBefore.total_slots >= 5);
+
+    // UMKM marks its own vacancy as FILLED -> 200 & slots move from total_slots to filled_slots!
+    const rFill = await fetch(`${baseUrl}/api/vacancies/vac-umkm-fill-test/status`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${umkmAuth.token}` },
+      body: JSON.stringify({ vacancy_status: 'FILLED', reason: '5 lulusan SMKN 2 Soe sudah diterima' }),
+    });
+    assert.equal(rFill.status, 200);
+    const fillBody = await rFill.json();
+    assert.equal(fillBody.vacancy.vacancy_status, 'FILLED');
+    assert.equal(fillBody.vacancy.contact_info, 'WA 0812-9988-7766 (Ibu Sari)');
+    assert.equal(fillBody.vacancy.address, 'Jl. Diponegoro No. 14, Soe, TTS, NTT');
+
+    const sumAfter = await (await fetch(`${baseUrl}/api/dashboard/summary`)).json();
+    const nttFoodAfter = sumAfter.demand_by_sector.find(
+      (d) => d.province === 'Nusa Tenggara Timur' && d.sector === 'Pengolahan Pangan'
+    );
+    assert.equal(nttFoodAfter.total_slots, nttFoodBefore.total_slots - 5);
+    assert.ok(nttFoodAfter.filled_slots >= 5);
+
+    // UMKM tries to withdraw a seeded vacancy belonging to another company -> 403 Ownership Lock!
+    const allVacs = await (await fetch(`${baseUrl}/api/vacancies`)).json();
+    const otherVac = allVacs.vacancies.find((v) => v.submitted_by === 'seed');
+    assert.ok(otherVac);
+    const rOther = await fetch(`${baseUrl}/api/vacancies/${otherVac.client_uuid}/status`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${umkmAuth.token}` },
+      body: JSON.stringify({ vacancy_status: 'WITHDRAWN' }),
+    });
+    assert.equal(rOther.status, 403);
+  } finally {
+    server.close();
+  }
+});
+
+test('13. SMK Operator receives industry demand with SKKNI skills, roles, and k-anonymity metadata', async () => {
+  const { server, baseUrl } = await startTestServer();
+  try {
+    const opNtt = await loginAs(baseUrl, 'op_smk_ntt');
+    const res = await fetch(`${baseUrl}/api/dashboard/summary`, {
+      headers: { Authorization: `Bearer ${opNtt.token}` },
+    });
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.ok(Array.isArray(body.demand_by_sector) && body.demand_by_sector.length > 0);
+    const first = body.demand_by_sector[0];
+    assert.ok(Array.isArray(first.top_skills));
+    assert.ok(Array.isArray(first.top_roles));
+    assert.equal(typeof first.filled_slots, 'number');
+    assert.equal(typeof first.k_anonymity_applied, 'boolean');
+  } finally {
+    server.close();
+  }
+});
+
+test('14. 14-Day Verification Embargo hides public metrics while allowing own SMK preview & blocks cross-school toggle (403)', async () => {
+  const { server, baseUrl } = await startTestServer();
+  try {
+    const opJtm = await loginAs(baseUrl, 'op_smk_jtm'); // SMKN 1 Sidoarjo -> PRG-01 (n >= 30)
+    const opNtt = await loginAs(baseUrl, 'op_smk_ntt'); // SMKN 2 Soe (different school)
+
+    // Cross-school embargo toggle must fail -> 403
+    const rCross = await fetch(`${baseUrl}/api/programs/PRG-01/embargo`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${opNtt.token}` },
+      body: JSON.stringify({ embargo_status: 'EMBARGO_14_DAYS' }),
+    });
+    assert.equal(rCross.status, 403);
+
+    // Owning SMK activates 14-day embargo on PRG-01 -> 200
+    const rOn = await fetch(`${baseUrl}/api/programs/PRG-01/embargo`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${opJtm.token}` },
+      body: JSON.stringify({
+        embargo_status: 'EMBARGO_14_DAYS',
+        embargo_note: 'Audit internal angka kohort sebelum PPDB',
+      }),
+    });
+    assert.equal(rOn.status, 200);
+    const onBody = await rOn.json();
+    assert.equal(onBody.program.embargo_status, 'EMBARGO_14_DAYS');
+    assert.equal(onBody.program.metrics.embargo_active, true);
+    assert.equal(onBody.program.metrics.embargo_private_preview, true);
+
+    // Public viewer calls /api/catalog -> PRG-01 metrics MUST be suppressed!
+    const pubCat = await (await fetch(`${baseUrl}/api/catalog`)).json();
+    const pubPrg1 = pubCat.programs.find((p) => p.id === 'PRG-01');
+    assert.equal(pubPrg1.metrics.embargo_active, true);
+    assert.equal(pubPrg1.metrics.ranking_suppressed, true);
+    assert.equal(pubPrg1.metrics.employed_or_entrep_pct, null);
+
+    // Owning SMK releases embargo -> PUBLISHED restores public metrics!
+    const rOff = await fetch(`${baseUrl}/api/programs/PRG-01/embargo`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${opJtm.token}` },
+      body: JSON.stringify({ embargo_status: 'PUBLISHED' }),
+    });
+    assert.equal(rOff.status, 200);
+
+    const pubCatAfter = await (await fetch(`${baseUrl}/api/catalog`)).json();
+    const pubPrg1After = pubCatAfter.programs.find((p) => p.id === 'PRG-01');
+    assert.equal(pubPrg1After.metrics.embargo_active, false);
+    assert.equal(pubPrg1After.metrics.ranking_suppressed, false);
+    assert.notEqual(pubPrg1After.metrics.employed_or_entrep_pct, null);
+  } finally {
+    server.close();
+  }
+});
+
+test('15. Incentive composite_score is dynamically computed from live tracer_records and partner_vacancies & locks on decision', async () => {
+  const { db, server, baseUrl } = await startTestServer();
+  try {
+    const beforeRes = await fetch(`${baseUrl}/api/incentives`);
+    assert.equal(beforeRes.status, 200);
+    const beforeData = await beforeRes.json();
+    const beforeNtt = beforeData.proposals.find((p) => p.id === 'INS-2026-01');
+    assert.ok(beforeNtt);
+    assert.equal(beforeNtt.score_mode, 'LIVE_DYNAMIC');
+    assert.equal(beforeNtt.score_breakdown.source, 'live_db_computation');
+    assert.equal(beforeNtt.equity_3t_bonus, 15);
+
+    const initialGap = beforeNtt.gap_score;
+    const initialComposite = beforeNtt.composite_score;
+    const initialSlots = beforeNtt.score_breakdown.verified_open_slots;
+
+    // Insert additional unmatched/job-seeking tracer records + a verified OPEN vacancy in NTT Pengolahan Pangan
+    const now = new Date().toISOString();
+    const insTracer = db.prepare(`
+      INSERT INTO tracer_records (
+        client_uuid, cohort_id, institution_id, program_id, grad_year, wave_months,
+        status_primary, competency_match, age_band, is_minor_masked, respondent_alias,
+        province, device_id, sync_source, submitted_by, version, updated_at_local, synced_at_server
+      ) VALUES (?, ?, 'SMK-NTT-02', 'PRG-08', 2026, 6, 'S7_MENCARI_KERJA', 0, 'under_18', 1, 'Lulusan SMK',
+        'Nusa Tenggara Timur', 'TEST-DEV', 'api', 'op_smk_ntt', 1, ?, ?)
+    `);
+    for (let i = 1; i <= 5; i++) {
+      insTracer.run(`dyn-tr-${i}`, `VLK-2026-DYN00000000${i}`, now, now);
+    }
+
+    db.prepare(`
+      INSERT INTO partner_vacancies (
+        client_uuid, partner_name, partner_type, province, sector, program_id,
+        skkni_skill, role_title, opportunity_type, slots, verified_ref,
+        verification_status, vacancy_status, updated_at_local, synced_at_server
+      ) VALUES ('dyn-vac-1', 'Koperasi Pangan Timor', 'UMKM', 'Nusa Tenggara Timur', 'Pengolahan Pangan', 'PRG-08',
+        'SKKNI-PNG-2023-08', 'Teknisi Rantai Dingin', 'KERJA', 10, 'REF-DYN-1', 'VERIFIED', 'OPEN', ?, ?)
+    `).run(now, now);
+
+    const afterAddData = await (await fetch(`${baseUrl}/api/incentives`)).json();
+    const afterAddNtt = afterAddData.proposals.find((p) => p.id === 'INS-2026-01');
+    assert.equal(afterAddNtt.score_breakdown.verified_open_slots, initialSlots + 10);
+    assert.ok(afterAddNtt.gap_score > initialGap, `Expected gap_score (${afterAddNtt.gap_score}) > ${initialGap}`);
+    assert.ok(afterAddNtt.composite_score > initialComposite, `Expected composite_score (${afterAddNtt.composite_score}) > ${initialComposite}`);
+
+    // Official approves -> snapshot is locked at decision time
+    const centralAuth = await loginAs(baseUrl, 'pejabat_pusat');
+    const decideRes = await fetch(`${baseUrl}/api/incentives/INS-2026-01/decide`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${centralAuth.token}` },
+      body: JSON.stringify({
+        action: 'APPROVE',
+        official_name: 'Dr. Pejabat Pusat',
+        official_nip: '197501012000011001',
+        official_decision_note: 'Disetujui berdasarkan skor kesenjangan dinamis terbaru dan prioritas 3T.',
+      }),
+    });
+    assert.equal(decideRes.status, 200);
+    const decidedBody = await decideRes.json();
+    assert.equal(decidedBody.proposal.composite_score, afterAddNtt.composite_score);
+    assert.equal(decidedBody.proposal.score_mode, 'LOCKED_AT_DECISION');
+
+    // Subsequent DB change must NOT mutate the locked official decision snapshot
+    db.prepare(`UPDATE partner_vacancies SET vacancy_status = 'FILLED' WHERE client_uuid = 'dyn-vac-1'`).run();
+    const afterLockData = await (await fetch(`${baseUrl}/api/incentives`)).json();
+    const lockedNtt = afterLockData.proposals.find((p) => p.id === 'INS-2026-01');
+    assert.equal(lockedNtt.score_mode, 'LOCKED_AT_DECISION');
+    assert.equal(lockedNtt.composite_score, afterAddNtt.composite_score);
+  } finally {
+    server.close();
+  }
+});
+
+test('16. ALUMNI login (username or NISN) can submit own Tracer Study only and is blocked from other alumni / vacancies / privileged actions', async () => {
+  const { server, baseUrl } = await startTestServer();
+  try {
+    // Login via username
+    const authUser = await loginAs(baseUrl, 'alumni_soe', '123456');
+    assert.equal(authUser.user.role, 'ALUMNI');
+    assert.equal(authUser.user.nisn_demo_code, 'NISN-NTT-001');
+    assert.equal(authUser.roster.length, 1);
+    assert.equal(authUser.roster[0].nisn_demo_code, 'NISN-NTT-001');
+
+    // Also supports login directly with NISN
+    const authNisn = await loginAs(baseUrl, 'NISN-NTT-001', '123456');
+    assert.equal(authNisn.user.username, 'alumni_soe');
+
+    const headers = {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${authUser.token}`,
+    };
+
+    // Submit own tracer -> OK; another alumni's NISN -> rejected_other_alumni; vacancy -> rejected_unauthorized
+    const pushRes = await fetch(`${baseUrl}/api/sync/push`, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({
+        device_id: 'ANDR-ALUMNI-01',
+        province: 'Nusa Tenggara Timur',
+        tracer_records: [
+          {
+            client_uuid: 'uuid-alumni-self-001',
+            nisn_or_nim: 'NISN-NTT-001',
+            institution_id: 'SMK-NTT-02',
+            program_id: 'PRG-08',
+            grad_year: 2026,
+            wave_months: 6,
+            status_primary: 'S1_BEKERJA_FORMAL',
+            competency_match: 1,
+            monthly_income_idr: 2700000,
+            age_band: '18_21',
+          },
+          {
+            client_uuid: 'uuid-alumni-other-002',
+            nisn_or_nim: 'NISN-NTT-002',
+            institution_id: 'SMK-NTT-02',
+            program_id: 'PRG-08',
+            grad_year: 2026,
+            wave_months: 6,
+            status_primary: 'S1_BEKERJA_FORMAL',
+          },
+        ],
+        partner_vacancies: [
+          {
+            client_uuid: 'vac-alumni-blocked-001',
+            partner_name: 'Usaha Uji',
+            partner_type: 'UMKM',
+            province: 'Nusa Tenggara Timur',
+            sector: 'Pengolahan Pangan',
+            role_title: 'Operator',
+            slots: 1,
+          },
+        ],
+      }),
+    });
+    assert.equal(pushRes.status, 200);
+    const pushBody = await pushRes.json();
+    assert.equal(pushBody.summary.inserted_count, 1);
+    assert.equal(pushBody.summary.rejected_count, 2);
+    assert.equal(pushBody.results.tracer[0].status, 'inserted');
+    assert.equal(pushBody.results.tracer[1].status, 'rejected_other_alumni');
+    assert.equal(pushBody.results.vacancies[0].status, 'rejected_unauthorized');
+
+    // Privileged endpoints must return 403
+    const embRes = await fetch(`${baseUrl}/api/programs/PRG-08/embargo`, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({ embargo_status: 'EMBARGO_14_DAYS' }),
+    });
+    assert.equal(embRes.status, 403);
+  } finally {
+    server.close();
+  }
+});

@@ -125,7 +125,7 @@ flowchart TB
 
 | ID Req | Referensi MOV | Objective | Komponen Arsitektur (ADR) | Iterasi & WBS | Metode Uji & Acceptance Criteria |
 | :---: | :--- | :---: | :--- | :---: | :--- |
-| **FR-01 / FR-02** | Pemahaman calon siswa ≥85%; Mitra aktif ≥65% | Obj-1 | Katalog Web Publik + Embargo 14 hr (ADR-04) | Iterasi 1 (WBS 2.2) | A/B Test pada 120 siswa/ortu: skor pemahaman ≥85%; 95% profil pilot tervalidasi. |
+| **FR-01 / FR-02** | Mitra aktif ≥65%; Kebekerjaan ≥70% | Obj-1 | Katalog Web Publik + Embargo 14 hr (ADR-04) | Iterasi 1 (WBS 2.2) | A/B Test pada 120 siswa/ortu: skor pemahaman ≥85%; 95% profil pilot tervalidasi. |
 | **FR-03** | Kohort longitudinal 3/6/12/24 bln | Obj-2 | Cohort ID HMAC-SHA256 Pseudonim (ADR-01) | Iterasi 1 (WBS 2.2) | Uji integrasi: lulusan terlacak lintas gelombang tanpa PII mentah di DB pusat. |
 | **FR-04 / FR-05** | Respons tracer ≥80%; Kebekerjaan ≥70% | Obj-2 | Android PWA + IndexedDB + Dual-Mode Sync API/CSV (ADR-02, ADR-03) | Iterasi 2 (WBS 3.1) | Uji Mode Pesawat 72 jam + uji idempotency 2× push = 0 duplikat; sync lapangan ≥98%; CSV round-trip 100% akurat. |
 | **FR-06 / FR-07** | Kesesuaian kerja ≥58%; Mitra aktif ≥65% | Obj-3 | Portal Mitra + Input UMKM 60 dtk + Crosswalk SKKNI/KBJI | Iterasi 2 (WBS 3.2) | 100% program terpetakan ke SKKNI/KBJI; input lowongan UMKM offline berhasil sinkron. |

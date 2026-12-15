@@ -86,7 +86,7 @@ function addHeader(slide, tag, title, pageNum) {
     color: C.muted,
     fontFace: 'Calibri',
   });
-  slide.addText(`Slide ${pageNum} / 16`, {
+  slide.addText(`Slide ${pageNum} / 17`, {
     x: 11.5,
     y: 7.12,
     w: 1.28,
@@ -301,11 +301,72 @@ function yOffset(v) {
 }
 
 // =========================================================================
-// SLIDE 2: KASUS BISNIS, BASELINE & MANDAT
+// SLIDE 2: URGENSI PROYEK — PERBANDINGAN BIAYA VS DAMPAK EKONOMI KASAR
 // =========================================================================
 {
   const s = pptx.addSlide();
-  addHeader(s, 'Konteks & Mandat', 'Kasus Bisnis, Baseline Awal & Batasan Proyek', 2);
+  addHeader(s, 'Urgensi Proyek  •  Nilai Ekonomi', 'Urgensi Proyek: Mengapa Investasi Rp1,5 Miliar Sangat Layak?', 2);
+
+  addKpiCard(s, 0.55, 1.32, 2.92, 1.18, 'DANA PROYEK TI (BAC)', 'Rp1,5 Miliar', 'Investasi 1× • 8 Bulan (termasuk kontingensi)', C.teal);
+  addKpiCard(s, 3.65, 1.32, 2.92, 1.18, 'TARGET KONSERVATIF (5%)', '900 Lulusan', '5% × 18.000 lulusan konsorsium/tahun', C.amber);
+  addKpiCard(s, 6.75, 1.32, 2.92, 1.18, 'DAMPAK 1 BULAN KERJA', 'Rp1,8 Miliar', '900 lulusan × Rp2.000.000 / bulan', C.emerald);
+  addKpiCard(s, 9.85, 1.32, 2.93, 1.18, 'NILAI BALIK EKONOMI', '< 1 Bulan', '120% BAC • Surplus +Rp300 Juta di bulan ke-1', C.cyan);
+
+  // Formula highlight banner
+  s.addShape(pptx.ShapeType.roundRect, {
+    x: 0.55,
+    y: 2.68,
+    w: 12.23,
+    h: 0.92,
+    fill: { color: C.tealDark },
+    rectRadius: 0.08,
+  });
+  s.addText(
+    'PERHITUNGAN KASAR:   5% menganggur × 18.000 lulusan = 900 orang   ×   Rp2.000.000/bulan   =   Rp1,8 Miliar / bulan   >   Rp1,5 Miliar (Dana Proyek)\nHanya dalam 1 bulan lulusan menganggur berhasil bekerja dengan gaji Rp2 juta/bulan, nilai ekonomi yang tercipta sudah mengembalikan seluruh biaya proyek.',
+    {
+      x: 0.75,
+      y: 2.75,
+      w: 11.83,
+      h: 0.78,
+      fontSize: 11.2,
+      bold: true,
+      color: C.white,
+      fontFace: 'Calibri',
+      valign: 'middle',
+    }
+  );
+
+  addCard(
+    s,
+    0.55,
+    3.78,
+    6.0,
+    3.12,
+    'Mengapa Asumsi Perhitungan Ini Sangat Konservatif?',
+    '• Baseline kebekerjaan saat ini baru 62% → masih ada 38% (~6.840 lulusan/tahun) yang belum bekerja atau berusaha aktif.\n• Asumsi 5% (900 lulusan) jauh lebih kecil daripada target MOV proyek (+8 poin persentase: dari 62% menjadi ≥70%).\n• Asumsi gaji Rp2 juta/bulan jauh di bawah median baseline (Rp3,2 juta/bulan) dan bahkan sedikit di bawah UMR terendah wilayah pilot (NTT Rp2,186 juta/bulan).\n• Artinya, pada kondisi nyata dampak ekonomi yang tercipta berpotensi jauh lebih besar lagi.',
+    C.teal
+  );
+
+  addCard(
+    s,
+    6.78,
+    3.78,
+    6.0,
+    3.12,
+    'Implikasi Urgensi: Mengapa Tidak Boleh Ditunda?',
+    '• Balik Modal Nilai Ekonomi < 1 Bulan: Bulan pertama saja (Rp1,8 M) sudah melampaui BAC Rp1,5 M (surplus +Rp300 juta).\n• Skala Tahunan: Jika 900 lulusan bertahan bekerja 12 bulan, tercipta Rp21,6 Miliar/tahun nilai ekonomi rumah tangga.\n• Biaya Penundaan (Cost of Delay): Setiap 1 bulan proyek ditunda, ekosistem kehilangan potensi nilai ekonomi miliaran rupiah akibat asimetri informasi & mismatch kompetensi.\n• Catatan Akuntabilitas (Soal 2c): Rp1,8 M/bln adalah nilai ekonomi sosial/lulusan — tetap dipisahkan dari arus kas fiskal pemerintah.',
+    C.emerald,
+    C.emeraldBg
+  );
+  s.addNotes('Tekankan urgensi proyek dengan perhitungan kasar: 5% × 18.000 = 900 lulusan × Rp2 jt/bln = Rp1,8 M/bln. Hanya 1 bulan bekerja sudah melampaui seluruh biaya proyek Rp1,5 M.');
+}
+
+// =========================================================================
+// SLIDE 3: KASUS BISNIS, BASELINE & MANDAT
+// =========================================================================
+{
+  const s = pptx.addSlide();
+  addHeader(s, 'Konteks & Mandat', 'Kasus Bisnis, Baseline Awal & Batasan Proyek', 3);
 
   addCard(
     s,
@@ -367,7 +428,7 @@ function yOffset(v) {
 // =========================================================================
 {
   const s = pptx.addSlide();
-  addHeader(s, 'Soal 1  •  Bobot 10%', 'Measurable Organizational Value (MOV) & Desain Kohort', 3);
+  addHeader(s, 'Soal 1  •  Bobot 10%', 'Measurable Organizational Value (MOV) & Desain Kohort', 4);
 
   // MOV Banner
   s.addShape(pptx.ShapeType.roundRect, {
@@ -433,7 +494,7 @@ function yOffset(v) {
 // =========================================================================
 {
   const s = pptx.addSlide();
-  addHeader(s, 'Soal 2  •  Bobot 10%', 'Business Case, Weighted Scoring & CBA 5 Tahun (r = 8%)', 4);
+  addHeader(s, 'Soal 2  •  Bobot 10%', 'Business Case, Weighted Scoring & CBA 5 Tahun (r = 8%)', 5);
 
   // Native Bar Chart: Weighted Scoring Model
   s.addChart(
@@ -514,7 +575,7 @@ function yOffset(v) {
 // =========================================================================
 {
   const s = pptx.addSlide();
-  addHeader(s, 'Soal 3  •  Bobot 10%', 'Stakeholder Management, Governance & Pemisahan Kewenangan', 5);
+  addHeader(s, 'Soal 3  •  Bobot 10%', 'Stakeholder Management, Governance & Pemisahan Kewenangan', 6);
 
   // 4-Quadrant Power-Interest Grid
   addCard(s, 0.55, 1.32, 3.0, 2.0, 'Manage Closely (High P / High I)', '• Sponsor Pusat (S01)\n• Pemda Jatim, Sulsel, NTT (S02)\n• 60 SMK & 12 Kampus (S03–S04)\n• Tim TI & Pengelola Data (S11)', C.rose, C.roseBg);
@@ -566,7 +627,7 @@ function yOffset(v) {
 // =========================================================================
 {
   const s = pptx.addSlide();
-  addHeader(s, 'Soal 4  •  Bobot 15% (Tertinggi)', 'Integrasi PLC (Marchewka), Hybrid SDLC & Learning Life Cycle (LLC)', 6);
+  addHeader(s, 'Soal 4  •  Bobot 15% (Tertinggi)', 'Integrasi PLC (Marchewka), Hybrid SDLC & Learning Life Cycle (LLC)', 7);
 
   // PLC 5 Phases Flow Bar
   const phases = [
@@ -645,7 +706,7 @@ function yOffset(v) {
 // =========================================================================
 {
   const s = pptx.addSlide();
-  addHeader(s, 'Soal 5  •  Bobot 10%', 'Scope Statement (MoSCoW), ADR Arsitektur & Privasi UU PDP', 7);
+  addHeader(s, 'Soal 5  •  Bobot 10%', 'Scope Statement (MoSCoW), ADR Arsitektur & Privasi UU PDP', 8);
 
   addCard(
     s,
@@ -692,7 +753,7 @@ function yOffset(v) {
 // =========================================================================
 {
   const s = pptx.addSlide();
-  addHeader(s, 'Soal 6  •  Bobot 10%', 'WBS (100% Rule), Jalur Kritis CPM (32 Mgg) & Cost Baseline', 8);
+  addHeader(s, 'Soal 6  •  Bobot 10%', 'WBS (100% Rule), Jalur Kritis CPM (32 Mgg) & Cost Baseline', 9);
 
   // Native Chart: Monthly PV & Cumulative S-Curve (PV M4 = EXACT 750 jt!)
   s.addChart(
@@ -764,7 +825,7 @@ function yOffset(v) {
 // =========================================================================
 {
   const s = pptx.addSlide();
-  addHeader(s, 'Soal 7  •  Bobot 10%', 'Struktur Tim Inti (Maks. 8 Orang), LLC & Knowledge Transfer', 9);
+  addHeader(s, 'Soal 7  •  Bobot 10%', 'Struktur Tim Inti (Maks. 8 Orang), LLC & Knowledge Transfer', 10);
 
   const teamTbl = styleTable([
     ['#', 'Peran Tim Inti (Maks. 8 Personel)', 'FTE', 'Fokus Utama'],
@@ -824,7 +885,7 @@ function yOffset(v) {
 // =========================================================================
 {
   const s = pptx.addSlide();
-  addHeader(s, 'Soal 8  •  Bobot 10%', 'Manajemen Risiko (14 Risiko), Kualitas & Pengadaan', 10);
+  addHeader(s, 'Soal 8  •  Bobot 10%', 'Manajemen Risiko (14 Risiko), Kualitas & Pengadaan', 11);
 
   const riskTbl = styleTable([
     ['Tuas Penanganan', 'Risiko Kunci (Skor P×I)', 'Mitigasi & Kontrol Utama'],
@@ -869,7 +930,7 @@ function yOffset(v) {
 // =========================================================================
 {
   const s = pptx.addSlide();
-  addHeader(s, 'Soal 9  •  Bobot 10%', 'Pengendalian EVM Bulan ke-4 & Evaluasi Change Request (CR-01)', 11);
+  addHeader(s, 'Soal 9  •  Bobot 10%', 'Pengendalian EVM Bulan ke-4 & Evaluasi Change Request (CR-01)', 12);
 
   // 4 EVM KPI Cards
   addKpiCard(s, 0.55, 1.32, 2.15, 1.12, 'Cost Variance (CV)', '−Rp140 jt', 'EV 540 − AC 680 (Over Budget)', C.rose);
@@ -938,7 +999,7 @@ function yOffset(v) {
 // =========================================================================
 {
   const s = pptx.addSlide();
-  addHeader(s, 'Soal 10  •  Bobot 5%', 'Penutupan Proyek & Evaluasi Manfaat (T+6 & T+12 Bulan)', 12);
+  addHeader(s, 'Soal 10  •  Bobot 5%', 'Penutupan Proyek & Evaluasi Manfaat (T+6 & T+12 Bulan)', 13);
 
   // Grouped Bar Chart: Baseline vs Target vs Evaluation (%)
   s.addChart(
@@ -1009,7 +1070,7 @@ function yOffset(v) {
 // =========================================================================
 {
   const s = pptx.addSlide();
-  addHeader(s, 'Deliverable 2  •  Aplikasi Simulasi', 'Arsitektur Offline-First Android PWA + Dual-Mode Sync Server', 13);
+  addHeader(s, 'Deliverable 2  •  Aplikasi Simulasi', 'Arsitektur Offline-First Android PWA + Dual-Mode Sync Server', 14);
 
   addCard(
     s,
@@ -1065,7 +1126,7 @@ function yOffset(v) {
 // =========================================================================
 {
   const s = pptx.addSlide();
-  addHeader(s, 'Keamanan & Validasi Data', 'RBAC 5 POV, Token 90 Hari, Roster Lock & Anti Brute-Force', 14);
+  addHeader(s, 'Keamanan & Validasi Data', 'RBAC 5 POV, Token 90 Hari, Roster Lock & Anti Brute-Force', 15);
 
   const rbacTbl = styleTable([
     ['Akun Demo (PIN: 123456)', 'Peran (POV)', 'Hak Akses & Batasan Keamanan'],
@@ -1123,7 +1184,7 @@ function yOffset(v) {
 // =========================================================================
 {
   const s = pptx.addSlide();
-  addHeader(s, 'Simulasi Kelas & Verifikasi', 'Alur Demo Langsung (10 Skenario) & Hasil Pengujian Otomatis', 15);
+  addHeader(s, 'Simulasi Kelas & Verifikasi', 'Alur Demo Langsung (10 Skenario) & Hasil Pengujian Otomatis', 16);
 
   const demoTbl = styleTable([
     ['Tahap Demo', 'Skenario yang Ditunjukkan', 'Bukti Langsung di Layar'],
@@ -1214,7 +1275,7 @@ function yOffset(v) {
     });
   });
 
-  s.addText('Slide 16 / 16  •  VokasiLink Indonesia (Varian G)', {
+  s.addText('Slide 17 / 17  •  VokasiLink Indonesia (Varian G)', {
     x: 0.9,
     y: 6.85,
     w: 11.5,

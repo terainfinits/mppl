@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ShieldCheck, Lock, UserCheck, Building2, Briefcase, Landmark, GraduationCap, AlertCircle } from 'lucide-react';
+import { ShieldCheck, Lock, UserCheck, Building2, Briefcase, Landmark, GraduationCap, Award, AlertCircle } from 'lucide-react';
 import { ensureDeviceIdentity, hashLocalPin, saveAuthSession } from '../db/localDb';
 import type { AuthSession, AuthUser, RosterEntry } from '../types';
 
@@ -19,6 +19,32 @@ const FALLBACK_ACCOUNTS: AuthUser[] = [
     official_nip: null,
     verified_ref: null,
     description: 'Hanya dapat melihat & membandingkan Katalog Prospek Kerja (read-only).',
+  },
+  {
+    username: 'alumni_soe',
+    display_name: 'Riko Neno (Alumni SMKN 2 Soe 3T)',
+    role: 'ALUMNI',
+    role_label: 'Alumni / Lulusan',
+    institution_id: 'SMK-NTT-02',
+    program_id: 'PRG-08',
+    nisn_demo_code: 'NISN-NTT-001',
+    province: 'Nusa Tenggara Timur',
+    official_nip: null,
+    verified_ref: null,
+    description: 'Isi Tracer Study mandiri (khusus NISN milik sendiri), lihat Katalog Prospek, dan Sync Offline.',
+  },
+  {
+    username: 'alumni_sidoarjo',
+    display_name: 'Siti Rahma (Alumni SMKN 1 Sidoarjo)',
+    role: 'ALUMNI',
+    role_label: 'Alumni / Lulusan',
+    institution_id: 'SMK-JTM-01',
+    program_id: 'PRG-01',
+    nisn_demo_code: 'NISN-JTM-001',
+    province: 'Jawa Timur',
+    official_nip: null,
+    verified_ref: null,
+    description: 'Isi Tracer Study mandiri (khusus NISN milik sendiri), lihat Katalog Prospek, dan Sync Offline.',
   },
   {
     username: 'op_smk_ntt',
@@ -129,6 +155,7 @@ export function LoginGate({ isEffectiveOffline, onLoggedIn }: Props) {
 
   function roleIcon(role: AuthUser['role']) {
     if (role === 'PUBLIC_CANDIDATE') return <GraduationCap className="w-4 h-4 text-cyan-700" />;
+    if (role === 'ALUMNI') return <Award className="w-4 h-4 text-teal-700" />;
     if (role === 'INSTITUTION_OPERATOR') return <Building2 className="w-4 h-4 text-emerald-700" />;
     if (role === 'PARTNER_UMKM') return <Briefcase className="w-4 h-4 text-amber-700" />;
     return <Landmark className="w-4 h-4 text-indigo-700" />;
@@ -140,7 +167,7 @@ export function LoginGate({ isEffectiveOffline, onLoggedIn }: Props) {
         <div className="text-center space-y-1.5">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-100 text-cyan-900 text-xs font-bold">
             <ShieldCheck className="w-4 h-4" />
-            <span>RBAC 5 POV • Offline Signed Token (HMAC-SHA256) • Roster Verification</span>
+            <span>RBAC 6 POV • Offline Signed Token (HMAC-SHA256) • Roster Verification</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
             Masuk ke VokasiLink Indonesia
@@ -175,7 +202,7 @@ export function LoginGate({ isEffectiveOffline, onLoggedIn }: Props) {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Username</label>
+                <label className="block text-xs font-semibold text-slate-700 mb-1">Username / NISN Alumni</label>
                 <input
                   type="text"
                   value={username}

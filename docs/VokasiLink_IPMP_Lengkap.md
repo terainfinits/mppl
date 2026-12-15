@@ -21,9 +21,37 @@
 ## Platform Ekosistem Pendidikan Vokasi — **VokasiLink Indonesia** (Varian G)
 
 **Acuan Konseptual:**
-1. Jack T. Marchewka, *Information Technology Project Management*, 5th Edition (PLC, SDLC, LLC, MOV, Business Case, EVM, Closure & Value Evaluation).
+1. Jack T. Marchewka, *Information Technology Project Management*, 5th Edition (PLC, SDLC, LLC, MOV, Business Case, Project Charter, EVM, Closure & Value Evaluation).
 2. Project Management Institute (PMI), *A Guide to the Project Management Body of Knowledge (PMBOK® Guide)*, 5th Edition (10 Knowledge Areas).
 3. Regulasi & Standar Konteks Indonesia: UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP), SKKNI / KKNI, KBJI (Klasifikasi Baku Jabatan Indonesia), serta kalender PPDB SMK dan SNBP/SNBT Vokasi.
+4. Dokumen Pendamping Perancangan Teknis: **DPPL / Software Design Document (IEEE 1016)** — `DPPL_SDD_VokasiLink.md` / `VokasiLink_DPPL_SDD_Varian_G.docx`.
+
+---
+
+## Kontrol Dokumen (*Document Control*) & Lembar Pengesahan
+
+### 1. Identitas & Riwayat Revisi Dokumen
+| Atribut | Keterangan |
+| :--- | :--- |
+| **Kode Dokumen** | `VLK-IPMP-2026-VG` |
+| **Versi / Status** | **Versi 2.0 — Final Baseline (Siap Sidang / Project Board)** |
+| **Tanggal Pembaruan** | 15 Desember 2026 |
+| **Pemilik Dokumen** | Project Manager — Konsorsium VokasiLink Indonesia |
+| **Distribusi** | Executive Sponsor, Project Board, Pejabat Penentu Insentif (KPA), Tim Inti TI & Data, DPO, Perwakilan SMK/Kampus Pilot |
+
+| Versi | Tanggal | Ringkasan Perubahan | Penyusun |
+| :---: | :---: | :--- | :--- |
+| `1.0` | Des 2026 | Penyusunan awal IPMP terintegrasi (Soal 1–10), jadwal ProjectLibre `.pod/.xml`, dan prototipe PWA `app/`. | Tim Proyek VokasiLink |
+| `1.1` | Des 2026 | Penambahan analisis urgensi ekonomi kasar (*back-of-the-envelope*) vs BAC Rp1,5 M dan penyelarasan CBA 5 tahun. | Tim Proyek VokasiLink |
+| `2.0` | Des 2026 | Penambahan *Document Control*, *Project Charter* formal standar Marchewka (Bab 1), perbaikan tautan relatif, serta integrasi referensi silang ke dokumen **DPPL / Software Design Document (IEEE 1016)**. | Project Manager |
+
+### 2. Lembar Persetujuan (*Sign-Off*)
+| Peran Tata Kelola | Nama / Jabatan | Status | Tanggal |
+| :--- | :--- | :---: | :---: |
+| **Executive Sponsor (Ketua Board)** | Direktur Eksekutif Konsorsium / Ditjen Vokasi | Menunggu Pengesahan | ____ / ____ / 2026 |
+| **Project Manager (Penyusun)** | Project Manager VokasiLink Indonesia | Diserahkan | 15 / 12 / 2026 |
+| **Senior User Representative** | Perwakilan MKKS SMK, Forum Vokasi & Disdik 3 Provinsi | Menunggu Review | ____ / ____ / 2026 |
+| **Senior Supplier & DPO** | Solution Architect / Tech Lead & Data Protection Officer | Disetujui Teknis | 15 / 12 / 2026 |
 
 ---
 
@@ -32,6 +60,20 @@
 Proyek **VokasiLink Indonesia** diinisiasi oleh konsorsium fiktif pemerintah pusat dan daerah untuk menghubungkan ekosistem **60 SMK, 12 Perguruan Tinggi Vokasi (D1–D4), 180 perusahaan, asosiasi industri, UMKM, inkubator bisnis, dan lembaga pembiayaan** yang melayani sekitar **18.000 lulusan per tahun** di **Jawa Timur, Sulawesi Selatan, dan Nusa Tenggara Timur (NTT)** pada lima sektor prioritas (*manufaktur, pengolahan pangan, maritim, pariwisata, dan layanan digital*).
 
 Masalah inti yang dihadapi ekosistem bukan sekadar "belum adanya portal web", melainkan **asimetri informasi dan ketiadaan umpan balik berbasis hasil**: sekolah/kampus membuka jurusan berdasarkan popularitas atau kapasitas guru, calon siswa/keluarga sulit membandingkan prospek kerja nyata dan biaya, UMKM jarang mengiklankan lowongan formal, *tracer study* tidak konsisten (respons 55%), dan pemerintah membutuhkan dasar bukti yang akuntabel untuk mengarahkan insentif tanpa menelantarkan daerah tertinggal (3T).
+
+### Urgensi Proyek: Perbandingan Biaya Proyek vs Dampak Ekonomi Kasar
+
+Mengapa investasi proyek TI **Rp1,5 miliar** tidak boleh ditunda? Dengan cakupan ekosistem **18.000 lulusan per tahun** dan tingkat kebekerjaan awal 62% (artinya sekitar **38% atau ~6.840 lulusan** belum bekerja/berusaha), perhitungan kasar (*back-of-the-envelope*) yang **sangat konservatif** menunjukkan nilai ekonomi yang jauh melampaui biaya proyek:
+
+| Parameter Perhitungan Kasar | Nilai | Keterangan Konservatif |
+| :--- | :---: | :--- |
+| **Dana Proyek TI (BAC — sekali bangun)** | **Rp1,5 Miliar** | Investasi 8 bulan (termasuk kontingensi 10%) |
+| **Lulusan Menganggur yang Terserap (5% saja)** | **900 lulusan** | `5% × 18.000 lulusan` — jauh lebih konservatif dari target MOV (+8 poin persentase: 62% → 70%) |
+| **Asumsi Gaji Bulanan Minimal** | **Rp2,0 Juta / bulan** | Lebih rendah dari median baseline (Rp3,2 jt) dan mendekati UMR terendah wilayah pilot (NTT Rp2,186 jt) |
+| **Nilai Ekonomi yang Tercipta per Bulan** | **Rp1,8 Miliar / bulan** | `900 lulusan × Rp2.000.000/bulan` |
+| **Perbandingan terhadap Dana Proyek (1 Bulan)** | **120% BAC (+Rp300 Juta)** | **Hanya dalam 1 bulan kerja, nilai ekonomi yang tercipta (Rp1,8 M) sudah mengembalikan seluruh biaya proyek (Rp1,5 M)** |
+
+> **Makna Urgensi:** Cukup 5% lulusan menganggur (900 orang) berhasil memperoleh pekerjaan dengan gaji minimal Rp2 juta/bulan, dalam **1 bulan pertama saja** sudah tercipta nilai ekonomi **Rp1,8 miliar** (setara **Rp21,6 miliar/tahun** jika bertahan 12 bulan). Sebaliknya, setiap 1 bulan penundaan proyek berarti ekosistem kehilangan potensi nilai ekonomi rumah tangga miliaran rupiah. *(Catatan akuntabilitas: angka Rp1,8 miliar/bulan ini merupakan nilai ekonomi sosial/pendapatan rumah tangga lulusan yang tetap dipisahkan dari arus kas fiskal pemerintah dalam analisis CBA Soal 2c.)*
 
 Untuk menjamin **konsistensi penuh lintas Soal 1 hingga Soal 10**, seluruh parameter kunci berikut dikunci dan dijadikan referensi tunggal di seluruh dokumen serta diimplementasikan langsung pada prototipe aplikasi VokasiLink Indonesia:
 
@@ -121,7 +163,6 @@ Sesuai kriteria Marchewka, MOV harus **terukur (*measurable*), disepakati (*agre
 | **Usaha Aktif & Ketahanan** | **Usaha Baru Bertahan 12 Bulan** | Jumlah usaha rintisan lulusan yang masih bertransaksi/beroperasi aktif pada T+12 ÷ **Total usaha baru yang terpantau/terdaftar pada T+3/T+6** | 40% | **≥48%** *(SMK ≥45%, D1–D4 ≥52%)* | ≥55% | T+12 bln & T+24 bln | Inkubator Bisnis & Lembaga Pembiayaan |
 | **Daya Dorong Ekonomi** | **Median Pendapatan Bulanan Lulusan Bekerja** | Nilai tengah pendapatan bersih bulanan (upah + laba bersih usaha utama) dalam Rupiah nominal & **riil (disesuaikan rasio terhadap UMR kabupaten/kota)**; denominator: **lulusan bekerja/berusaha yang melaporkan pendapatan** | Rp3,2 juta | **≥Rp3,5 juta** *(SMK ≥Rp3,1 jt; D1–D4 ≥Rp4,2 jt; rasio ≥1,08× UMR)* | ≥Rp3,9 juta (riil) | T+6 bln, T+12 bln, T+24 bln | Ekonom Ketenagakerjaan & Pemda |
 | **Ekosistem Kemitraan** | **Program dengan Mitra Aktif** | Jumlah program keahlian SMK/prodi D1–D4 yang memiliki minimal 1 aktivitas nyata dalam 12 bulan (magang terstruktur, sinkronisasi kurikulum, rekrutmen, atau kelas industri — bukan sekadar MoU kertas) ÷ **Total program/prodi** | 35% | **≥65%** (akhir Bulan 8 / T+6) | ≥75% | Bulan 8 (Go-Live Pilot) & Tahunan | Koordinator Kemitraan Industri/UMKM |
-| **Adopsi & Pemahaman (Leading Indicator)** | **Tingkat Pemahaman Calon Peserta Didik** | Proporsi calon siswa/mahasiswa & orang tua yang menjawab benar ≥4 dari 5 pertanyaan skenario pilihan prodi menggunakan katalog VokasiLink ÷ **Sampel uji publik** | — *(Belum ada sistem)* | **≥85%** (Bulan 4–8) | ≥90% | Iterasi 1, 2, 3 & Pra-PPDB | QA/UX Researcher & Tim Sekolah |
 
 > **Catatan Pemisahan SMK vs Vokasi Tinggi (D1–D4):** Semua agregat konsorsium **wajib disertai disagregasi jenjang (SMK vs D1–D4) dan wilayah (Jatim, Sulsel, NTT)** karena lulusan SMK sebagian melanjutkan kuliah (*studi lanjut*) dan menghadapi UMR daerah yang jauh berbeda (misalnya UMR Surabaya vs NTT), sehingga angka gabungan tunggal dapat menutupi ketimpangan regional.
 
@@ -173,8 +214,27 @@ Perubahan makroekonomi (pertumbuhan PDB regional, panen/musim pariwisata, kenaik
 
 ---
 
+## Project Charter Formal — VokasiLink Indonesia (Standar Marchewka Bab 2 & 4)
+
+Sebagai dokumen otorisasi resmi proyek (*Project Charter*) sesuai kerangka Jack T. Marchewka, berikut adalah ringkasan mandat yang mengikat Sponsor, Project Board, dan Project Manager sejak Fase 1 (*Conceptualize & Initialize*):
+
+| Elemen Project Charter | Penetapan Resmi Proyek VokasiLink Indonesia |
+| :--- | :--- |
+| **Nama & Kode Proyek** | Platform Ekosistem Pendidikan Vokasi — **VokasiLink Indonesia** (`VLK-2026-PILOT-VG`) |
+| **Sponsor & Pemilik Manfaat** | Konsorsium Pemerintah Pusat (Ditjen Vokasi/Bappenas) & Pemda Jawa Timur, Sulawesi Selatan, dan NTT |
+| **Project Manager & Otoritas** | **Project Manager (PM)** berwenang penuh mengelola eksekusi harian, tim inti maks. 8 orang, jadwal WBS, dan pencairan *Contingency Reserve* ≤Rp50 juta. Perubahan scope, jadwal >2 minggu, atau biaya >Rp50 juta wajib disetujui **CCB / Project Board**. PM **tidak berwenang** menetapkan penerima insentif pendidikan (kewenangan mutlak Pejabat/KPA). |
+| **Pernyataan MOV Ringkas** | Pada kohort pilot (6 SMK & 3 Kampus di Jatim, Sulsel, NTT), menaikkan respons *tracer* 6 bln `55% → ≥80%`, kebekerjaan/wirausaha `62% → ≥70%`, kesesuaian kompetensi `48% → ≥58%`, mempercepat waktu tunggu kerja `5 → ≤4 bln`, ketahanan usaha 12 bln `40% → ≥48%`, median pendapatan `Rp3,2 jt → ≥Rp3,5 jt`, dan mitra aktif `35% → ≥65%`. |
+| **Pendekatan & Ruang Lingkup Utama (*In-Scope*)** | **Alternatif 3 (Kustomisasi Open Source)** dengan arsitektur *Hub-and-Spoke* terpseudonim & **Offline-First PWA Android** untuk 6 SMK + 3 Kampus pilot: Katalog Program pra-PPDB, *Tracer Study* 3/6/12/24 bln (anti hitung ganda), Portal Mitra/UMKM 60 dtk, Dashboard Kesenjangan (SKKNI/KBJI, *k-anonymity*), Pelacakan Usaha, Simulator Insentif (*Human-in-the-Loop*), dan *Batch Adapter* administratif. |
+| **Batasan Luar Lingkup (*Out-of-Scope*)** | Otomatisasi penetapan penerima anggaran tanpa pejabat; fitur prediksi AI/rekomendasi otomatis prodi (Fase 2); integrasi transaksi kredit perbankan langsung; *rollout* penuh 60 SMK & 12 Kampus dalam 8 bulan; serta anggaran intervensi pendidikan (alat praktik, beasiswa, pelatihan guru). |
+| **Durasi & Tonggak Utama (*Milestones*)** | **8 Bulan (32 Minggu: Okt–Mei)** — `M1` Charter (Mgg 2), `M2/SG-1` Arsitektur & ADR (Mgg 8), `M3/SG-2` EVM & Pilot Bl. 4 (Mgg 16), `M4/SG-3` Sync ≥98% & Analitik (Mgg 24), `M5/SG-4` Go-Live Pra-PPDB (Mgg 30), `M6` Serah Terima & Closure (Mgg 32). |
+| **Plafon Anggaran & SDM** | **BAC Rp1.500 juta** (*Cost Baseline* Rp1.350 jt + *Contingency Reserve* Rp150 jt), terpisah dari anggaran intervensi pendidikan. **Tim Inti: maks. 8 personel** (+ vendor *open-source* berbasis *milestone* & penasihat paruh waktu). |
+| **Asumsi & Risiko Kunci** | Akses API pemerintah belum dijamin di awal (dimitigasi *Dual-Mode Batch* CSV/JSON); konektivitas terbatas di NTT/Sulsel (dimitigasi PWA *offline-first*); data siswa SMK <18 th tunduk penuh pada UU PDP No. 27/2022; risiko resistensi sekolah dimitigasi embargo 14 hari & *small-sample guard* (`n < 30`). |
+| **Otorisasi / Pengesahan** | **Disetujui oleh:** Executive Sponsor (Ketua Project Board) & Perwakilan 3 Pemda — **Diterima oleh:** Project Manager VokasiLink Indonesia. |
+
+---
+
 ## Ringkasan Artefak Soal 1
-- **Artefak 1.1:** Pernyataan MOV Terintegrasi (SMK & Vokasi Tinggi) — Bagian 1b.
+- **Artefak 1.1:** Pernyataan MOV Terintegrasi (SMK & Vokasi Tinggi) & *Project Charter* Formal — Bagian 1b & Charter.
 - **Artefak 1.2:** Matriks Pengukuran Indikator MOV, Denominator, Baseline, Target & Penanggung Jawab — Bagian 1c.
 - **Artefak 1.3:** Rancangan Evaluasi Manfaat Longitudinal Kohort (3/6/12/24 bln) & Desain Kuasi-Eksperimental DiD — Bagian 1d–1e.
 
@@ -272,6 +332,8 @@ Untuk menjaga disiplin akuntabilitas publik sesuai instruksi soal, analisis fina
    - ***Payback Period* (Nominal):** $2 + (760 / 1.150) = \mathbf{2,66\text{ tahun}}$ (~2 tahun 8 bulan pasca-Go-Live).
 3. **Perspektif Ekonomi Sosial Total (Pemerintah + Manfaat Ekonomi Lulusan vs Biaya TI):**
    - $\text{NPV}_{\text{sosial}} = \mathbf{+Rp19.321,80\text{ juta}}$; $\text{BCR}_{\text{sosial}} = \mathbf{8,43\times}$ (menegaskan dampak ekonomi regional yang sangat tinggi meski memakai asumsi atribusi konservatif 25%).
+
+> **Uji Kewajaran Urgensi (*Back-of-the-Envelope Check*):** Sebagai perbandingan intuitif terhadap biaya proyek **Rp1,5 miliar** (BAC), apabila VokasiLink membantu hanya **5%** dari **18.000 lulusan/tahun** yang sebelumnya menganggur (**900 lulusan**) mendapatkan pekerjaan dengan gaji konservatif **Rp2 juta/bulan**, maka nilai ekonomi yang dihasilkan mencapai **$5\% \times 18.000 \times \text{Rp2 juta} = \text{Rp1,8 miliar/bulan}$**. Artinya, **hanya dalam 1 bulan pertama bekerja**, nilai ekonomi rumah tangga lulusan (**Rp1,8 miliar**) sudah melampaui seluruh biaya proyek (**Rp1,5 miliar**, surplus +Rp300 juta). Sesuai disiplin akuntabilitas di atas, angka ini diklasifikasikan pada **Pos 3 (Manfaat Ekonomi Lulusan)** dan tidak dicampur ke arus kas fiskal pemerintah.
 
 ---
 
@@ -697,7 +759,7 @@ flowchart TB
 
 | ID Req | Referensi MOV | Objective | Komponen Arsitektur (ADR) | Iterasi & WBS | Metode Uji & Acceptance Criteria |
 | :---: | :--- | :---: | :--- | :---: | :--- |
-| **FR-01 / FR-02** | Pemahaman calon siswa ≥85%; Mitra aktif ≥65% | Obj-1 | Katalog Web Publik + Embargo 14 hr (ADR-04) | Iterasi 1 (WBS 2.2) | A/B Test pada 120 siswa/ortu: skor pemahaman ≥85%; 95% profil pilot tervalidasi. |
+| **FR-01 / FR-02** | Mitra aktif ≥65%; Kebekerjaan ≥70% | Obj-1 | Katalog Web Publik + Embargo 14 hr (ADR-04) | Iterasi 1 (WBS 2.2) | A/B Test pada 120 siswa/ortu: skor pemahaman ≥85%; 95% profil pilot tervalidasi. |
 | **FR-03** | Kohort longitudinal 3/6/12/24 bln | Obj-2 | Cohort ID HMAC-SHA256 Pseudonim (ADR-01) | Iterasi 1 (WBS 2.2) | Uji integrasi: lulusan terlacak lintas gelombang tanpa PII mentah di DB pusat. |
 | **FR-04 / FR-05** | Respons tracer ≥80%; Kebekerjaan ≥70% | Obj-2 | Android PWA + IndexedDB + Dual-Mode Sync API/CSV (ADR-02, ADR-03) | Iterasi 2 (WBS 3.1) | Uji Mode Pesawat 72 jam + uji idempotency 2× push = 0 duplikat; sync lapangan ≥98%; CSV round-trip 100% akurat. |
 | **FR-06 / FR-07** | Kesesuaian kerja ≥58%; Mitra aktif ≥65% | Obj-3 | Portal Mitra + Input UMKM 60 dtk + Crosswalk SKKNI/KBJI | Iterasi 2 (WBS 3.2) | 100% program terpetakan ke SKKNI/KBJI; input lowongan UMKM offline berhasil sinkron. |
@@ -723,7 +785,7 @@ flowchart TB
 **Acuan Marchewka:** Bab 5 (*Work Breakdown Structure*), Bab 6 (*Project Schedule & Budget — CPM, Gantt, Cost Baseline*)
 
 > **Kendala Utama:** Pilot (6 SMK + 3 Kampus di Jatim, Sulsel, NTT) harus siap sebelum siklus penerimaan peserta didik baru (PPDB SMK Mei–Juni; seleksi Kampus Vokasi Maret–Juli); kalender akademik SMK dan kampus berbeda; akses mitra/data administratif terbatas; durasi maksimal **8 bulan (32 minggu)**; anggaran maksimal **Rp1.500 juta (BAC)** dengan maksimal **8 personel inti**.  
-> **File Jadwal Interaktif:** Seluruh WBS, durasi, dependensi, sumber daya, dan anggaran di bawah ini tersedia dalam file native **ProjectLibre** [VokasiLink_Schedule_ProjectLibre.pod](file:///d:/t3s5/mppl/minggu-16-mppl/docs/VokasiLink_Schedule_ProjectLibre.pod) (serta versi standar pertukaran MS Project XML [VokasiLink_Schedule_ProjectLibre.xml](file:///d:/t3s5/mppl/minggu-16-mppl/docs/VokasiLink_Schedule_ProjectLibre.xml)).
+> **File Jadwal Interaktif:** Seluruh WBS, durasi, dependensi, sumber daya, dan anggaran di bawah ini tersedia dalam file native **ProjectLibre** [VokasiLink_Schedule_ProjectLibre.pod](./VokasiLink_Schedule_ProjectLibre.pod) (serta versi standar pertukaran MS Project XML [VokasiLink_Schedule_ProjectLibre.xml](./VokasiLink_Schedule_ProjectLibre.xml)).
 
 ---
 
@@ -906,7 +968,7 @@ Apabila proyeksi biaya (EAC) mengancam plafon Rp1.500 juta (seperti yang nyata t
 
 ## Ringkasan Artefak Soal 6
 - **Artefak 6.1:** Deliverable-Oriented WBS (100% Rule) & WBS Dictionary — Bagian 6a.
-- **Artefak 6.2:** Daftar Aktivitas, CPM Table (ES/EF/LS/LF/TF/FF), Network Diagram & Gantt Chart — Bagian 6b–6d + file native ProjectLibre [VokasiLink_Schedule_ProjectLibre.pod](file:///d:/t3s5/mppl/minggu-16-mppl/docs/VokasiLink_Schedule_ProjectLibre.pod) & [VokasiLink_Schedule_ProjectLibre.xml](file:///d:/t3s5/mppl/minggu-16-mppl/docs/VokasiLink_Schedule_ProjectLibre.xml).
+- **Artefak 6.2:** Daftar Aktivitas, CPM Table (ES/EF/LS/LF/TF/FF), Network Diagram & Gantt Chart — Bagian 6b–6d + file native ProjectLibre [VokasiLink_Schedule_ProjectLibre.pod](./VokasiLink_Schedule_ProjectLibre.pod) & [VokasiLink_Schedule_ProjectLibre.xml](./VokasiLink_Schedule_ProjectLibre.xml).
 - **Artefak 6.3:** Time-Phased Cost Baseline (PV Bl. 4 = Rp750 jt, BAC = Rp1.500 jt), Contingency Reserve & Scope Trim Protocol — Bagian 6e.
 
 

@@ -29,6 +29,34 @@ export const DEMO_USERS = [
     description: 'Hanya dapat melihat & membandingkan Katalog Prospek Kerja (read-only).',
   },
   {
+    username: 'alumni_soe',
+    pin: '123456',
+    display_name: 'Riko Neno (Alumni SMKN 2 Soe 3T)',
+    role: 'ALUMNI',
+    role_label: 'Alumni / Lulusan',
+    institution_id: 'SMK-NTT-02',
+    program_id: 'PRG-08',
+    nisn_demo_code: 'NISN-NTT-001',
+    province: 'Nusa Tenggara Timur',
+    official_nip: null,
+    verified_ref: null,
+    description: 'Isi Tracer Study mandiri (khusus NISN milik sendiri), lihat Katalog Prospek, dan Sync Offline.',
+  },
+  {
+    username: 'alumni_sidoarjo',
+    pin: '123456',
+    display_name: 'Siti Rahma (Alumni SMKN 1 Sidoarjo)',
+    role: 'ALUMNI',
+    role_label: 'Alumni / Lulusan',
+    institution_id: 'SMK-JTM-01',
+    program_id: 'PRG-01',
+    nisn_demo_code: 'NISN-JTM-001',
+    province: 'Jawa Timur',
+    official_nip: null,
+    verified_ref: null,
+    description: 'Isi Tracer Study mandiri (khusus NISN milik sendiri), lihat Katalog Prospek, dan Sync Offline.',
+  },
+  {
     username: 'op_smk_ntt',
     pin: '123456',
     display_name: 'Ibu Maria Lopo (Operator SMKN 2 Soe 3T)',
@@ -98,6 +126,8 @@ export function signSessionToken(user, deviceId = null) {
     role: user.role,
     role_label: user.role_label,
     institution_id: user.institution_id,
+    program_id: user.program_id || null,
+    nisn_demo_code: user.nisn_demo_code || null,
     province: user.province,
     official_nip: user.official_nip,
     verified_ref: user.verified_ref,
@@ -206,7 +236,11 @@ export function createAuthRouter(db, authState = createAuthState()) {
       });
     }
 
-    const user = DEMO_USERS.find((u) => u.username === uname);
+    const user = DEMO_USERS.find(
+      (u) =>
+        u.username === uname ||
+        (u.nisn_demo_code && u.nisn_demo_code.toUpperCase() === uname.toUpperCase())
+    );
     const pinInvalid = !user || (user.role !== 'PUBLIC_CANDIDATE' && String(pin || '') !== user.pin);
 
     if (pinInvalid) {
@@ -249,7 +283,13 @@ export function createAuthRouter(db, authState = createAuthState()) {
     const { pin: _pin, ...safeUser } = user;
 
     let roster = [];
-    if (user.role === 'INSTITUTION_OPERATOR' && user.institution_id) {
+    if (user.role === 'ALUMNI' && user.institution_id && user.nisn_demo_code) {
+      roster = db
+        .prepare(
+          'SELECT cohort_hash, nisn_demo_code, institution_id, program_id, grad_year, student_masked_label FROM cohort_roster WHERE institution_id = ? AND UPPER(nisn_demo_code) = UPPER(?)'
+        )
+        .all(user.institution_id, user.nisn_demo_code);
+    } else if (user.role === 'INSTITUTION_OPERATOR' && user.institution_id) {
       roster = db
         .prepare(
           'SELECT cohort_hash, nisn_demo_code, institution_id, program_id, grad_year, student_masked_label FROM cohort_roster WHERE institution_id = ?'

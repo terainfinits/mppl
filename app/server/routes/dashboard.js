@@ -82,7 +82,7 @@ export function createDashboardRouter(db, portRef) {
       };
     });
 
-    // Competency gap with k-anonymity protection (ONLY count VERIFIED vacancies!)
+    // Competency gap with k-anonymity protection (ONLY count VERIFIED vacancies; separate OPEN vs FILLED!)
     const verifiedVacancies = vacancies.filter((v) => (v.verification_status || 'VERIFIED') === 'VERIFIED');
     const pendingVacancies = vacancies.filter((v) => v.verification_status === 'PENDING_VERIFICATION');
 
@@ -96,12 +96,22 @@ export function createDashboardRouter(db, portRef) {
           partners: new Set(),
           total_slots: 0,
           umkm_slots: 0,
+          filled_slots: 0,
+          skills: new Set(),
+          roles: new Set(),
         });
       }
       const g = sectorGroups.get(key);
-      g.partners.add(v.partner_name);
-      g.total_slots += v.slots;
-      if (v.partner_type === 'UMKM') g.umkm_slots += v.slots;
+      const vStatus = v.vacancy_status || 'OPEN';
+      if (vStatus === 'OPEN') {
+        g.partners.add(v.partner_name);
+        g.total_slots += v.slots;
+        if (v.partner_type === 'UMKM') g.umkm_slots += v.slots;
+        if (v.skkni_skill) g.skills.add(v.skkni_skill);
+        if (v.role_title) g.roles.add(v.role_title);
+      } else if (vStatus === 'FILLED') {
+        g.filled_slots += v.slots;
+      }
     }
 
     const demandBySector = Array.from(sectorGroups.values()).map((g) => ({
@@ -110,6 +120,9 @@ export function createDashboardRouter(db, portRef) {
       partner_count: g.partners.size,
       total_slots: g.total_slots,
       umkm_slots: g.umkm_slots,
+      filled_slots: g.filled_slots,
+      top_skills: Array.from(g.skills).slice(0, 6),
+      top_roles: Array.from(g.roles).slice(0, 6),
       k_anonymity_applied: g.partners.size < K_ANONYMITY_THRESHOLD,
       visibility_note:
         g.partners.size < K_ANONYMITY_THRESHOLD

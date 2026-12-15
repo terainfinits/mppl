@@ -167,6 +167,11 @@ export function ProgramCatalog({ programs, isEffectiveOffline }: Props) {
                         Wilayah 3T
                       </span>
                     )}
+                    {m.embargo_active && (
+                      <span className="px-2 py-0.5 rounded-md bg-violet-100 text-violet-900 text-[11px] font-bold">
+                        Embargo Verifikasi 14 Hari
+                      </span>
+                    )}
                   </div>
                   <button
                     type="button"
@@ -187,14 +192,34 @@ export function ProgramCatalog({ programs, isEffectiveOffline }: Props) {
                 </p>
                 <p className="text-xs text-slate-700 mt-2 leading-relaxed">{p.summary_plain}</p>
 
-                {/* Plain-language stats OR Small-Sample Guardrail */}
+                {/* Plain-language stats OR 14-Day Embargo / Small-Sample Guardrail */}
+                {m.embargo_active && m.embargo_private_preview && !m.ranking_suppressed && (
+                  <div className="mt-3 p-2.5 rounded-xl bg-violet-50 border border-violet-200 text-[11px] text-violet-900 font-medium">
+                    <strong>Pratinjau Privat Sekolah/Pejabat (Embargo 14 Hari Aktif):</strong> Angka di bawah ini{' '}
+                    <strong>disembunyikan dari calon siswa/publik</strong> sampai sekolah mengesahkan publikasi.
+                  </div>
+                )}
                 {m.ranking_suppressed ? (
-                  <div className="mt-3 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
+                  <div
+                    className={`mt-3 p-3 rounded-xl border text-xs ${
+                      m.embargo_active && !m.embargo_private_preview
+                        ? 'bg-violet-50 border-violet-200 text-violet-900'
+                        : 'bg-amber-50 border-amber-200 text-amber-900'
+                    }`}
+                  >
                     <div className="flex items-center gap-1.5 font-bold">
-                      <ShieldAlert className="w-4 h-4 text-amber-700 shrink-0" />
-                      <span>Data Sampel Terbatas (n = {m.sample_count}) — Peringkat Disembunyikan</span>
+                      <ShieldAlert
+                        className={`w-4 h-4 shrink-0 ${
+                          m.embargo_active && !m.embargo_private_preview ? 'text-violet-700' : 'text-amber-700'
+                        }`}
+                      />
+                      <span>
+                        {m.embargo_active && !m.embargo_private_preview
+                          ? 'Embargo Verifikasi 14 Hari — Data Sedang Ditinjau Sekolah'
+                          : `Data Sampel Terbatas (n = ${m.sample_count}) — Peringkat Disembunyikan`}
+                      </span>
                     </div>
-                    <p className="mt-1 text-[11px] leading-snug text-amber-800">
+                    <p className="mt-1 text-[11px] leading-snug opacity-90">
                       {m.guard_reason} Anda tetap dapat melihat biaya riil, jumlah mitra aktif, dan standar kompetensi
                       ({p.skkni_code}).
                     </p>

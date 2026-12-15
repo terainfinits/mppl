@@ -904,6 +904,185 @@ ${assignmentsXml.join('\n')}
   console.log('Wrote ProjectLibre XML:', outXml);
 }
 
+// 2b. Build DPPL / Software Design Document (.docx) — IEEE 1016
+async function buildDpplDocx() {
+  const dpplPath = path.join(docsDir, 'DPPL_SDD_VokasiLink.md');
+  if (!fs.existsSync(dpplPath)) {
+    console.warn('DPPL_SDD_VokasiLink.md not found, skipping DPPL docx.');
+    return;
+  }
+  const dpplMd = fs.readFileSync(dpplPath, 'utf8');
+
+  const coverMeta = [
+    ['Kode Dokumen', 'VLK-DPPL-SDD-2026-VG (Versi 1.0 — Final Design Baseline)'],
+    ['Standar Acuan', 'IEEE Std 1016-2009 (SDD) & IPMP Marchewka (5th Ed.)'],
+    ['Dokumen Induk', 'VokasiLink_IPMP_Varian_G.docx (Soal 5 — Scope & Arsitektur)'],
+    ['Cakupan Teknis', 'Arsitektur 4 Lapis, ERD 7 Tabel SQL + 6 Store IndexedDB, 20 Endpoint REST API, Sequence Diagram, RBAC & Design Traceability'],
+    ['Implementasi Referensi', 'Prototipe Offline-First PWA (React/Dexie.js) & Node.js/Express/SQLite (app/)'],
+    ['Kepatuhan Regulasi', 'UU No. 27/2022 (UU PDP & Data Anak <18 th), SKKNI/KKNI, KBJI'],
+  ];
+
+  const coverBlocks = [
+    new Paragraph({ spacing: { before: 1200 } }),
+    new Paragraph({
+      alignment: AlignmentType.CENTER,
+      children: [
+        new TextRun({
+          text: 'DESKRIPSI PERANCANGAN PERANGKAT LUNAK (DPPL)',
+          font: 'Calibri',
+          size: 22,
+          bold: true,
+          color: TEAL,
+        }),
+      ],
+    }),
+    new Paragraph({
+      alignment: AlignmentType.CENTER,
+      spacing: { before: 220, after: 140 },
+      children: [
+        new TextRun({
+          text: 'SOFTWARE DESIGN DOCUMENT (SDD)',
+          font: 'Calibri',
+          size: 46,
+          bold: true,
+          color: TEAL_DARK,
+        }),
+      ],
+    }),
+    new Paragraph({
+      alignment: AlignmentType.CENTER,
+      spacing: { after: 360 },
+      children: [
+        new TextRun({
+          text: 'Platform Ekosistem Pendidikan Vokasi — VokasiLink Indonesia (Varian G)',
+          font: 'Calibri',
+          size: 28,
+          italics: true,
+          color: MUTED,
+        }),
+      ],
+    }),
+    new Table({
+      width: { size: 100, type: WidthType.PERCENTAGE },
+      borders: {
+        top: { style: BorderStyle.SINGLE, size: 8, color: TEAL },
+        bottom: { style: BorderStyle.SINGLE, size: 8, color: TEAL },
+        left: { style: BorderStyle.SINGLE, size: 4, color: BORDER_GRAY },
+        right: { style: BorderStyle.SINGLE, size: 4, color: BORDER_GRAY },
+        insideHorizontal: { style: BorderStyle.SINGLE, size: 4, color: BORDER_GRAY },
+        insideVertical: { style: BorderStyle.SINGLE, size: 4, color: BORDER_GRAY },
+      },
+      rows: coverMeta.map(
+        ([k, v]) =>
+          new TableRow({
+            children: [
+              new TableCell({
+                width: { size: 32, type: WidthType.PERCENTAGE },
+                shading: { type: ShadingType.CLEAR, color: 'auto', fill: TEAL_LIGHT },
+                margins: { top: 80, bottom: 80, left: 120, right: 120 },
+                children: [
+                  new Paragraph({
+                    children: [new TextRun({ text: k, font: 'Calibri', size: 20, bold: true, color: TEAL_DARK })],
+                  }),
+                ],
+              }),
+              new TableCell({
+                width: { size: 68, type: WidthType.PERCENTAGE },
+                margins: { top: 80, bottom: 80, left: 120, right: 120 },
+                children: [
+                  new Paragraph({
+                    children: [new TextRun({ text: v, font: 'Calibri', size: 20, color: TEXT_DARK })],
+                  }),
+                ],
+              }),
+            ],
+          })
+      ),
+    }),
+    new Paragraph({ children: [new PageBreak()] }),
+  ];
+
+  const bodyBlocks = parseMarkdownToDocxBlocks(dpplMd, true);
+
+  const doc = new Document({
+    creator: 'VokasiLink Indonesia Architecture & Engineering Team',
+    title: 'DPPL / Software Design Document — VokasiLink Indonesia (Varian G)',
+    description: 'Deskripsi Perancangan Perangkat Lunak (IEEE 1016) sinkron dengan IPMP Marchewka & prototipe app/',
+    sections: [
+      {
+        properties: {
+          page: {
+            margin: { top: 1134, bottom: 1134, left: 1134, right: 1134 },
+          },
+        },
+        headers: {
+          default: new Header({
+            children: [
+              new Paragraph({
+                alignment: AlignmentType.RIGHT,
+                border: { bottom: { style: BorderStyle.SINGLE, size: 4, color: BORDER_GRAY } },
+                children: [
+                  new TextRun({
+                    text: 'DPPL / SOFTWARE DESIGN DOCUMENT (IEEE 1016)  •  VOKASILINK INDONESIA',
+                    font: 'Calibri',
+                    size: 16,
+                    color: MUTED,
+                  }),
+                ],
+              }),
+            ],
+          }),
+        },
+        footers: {
+          default: new Footer({
+            children: [
+              new Paragraph({
+                alignment: AlignmentType.CENTER,
+                border: { top: { style: BorderStyle.SINGLE, size: 4, color: BORDER_GRAY } },
+                children: [
+                  new TextRun({
+                    text: 'VokasiLink Indonesia — DPPL / Software Design Document  |  Halaman ',
+                    font: 'Calibri',
+                    size: 16,
+                    color: MUTED,
+                  }),
+                  new TextRun({
+                    children: [PageNumber.CURRENT],
+                    font: 'Calibri',
+                    size: 16,
+                    bold: true,
+                    color: TEAL_DARK,
+                  }),
+                  new TextRun({
+                    text: ' dari ',
+                    font: 'Calibri',
+                    size: 16,
+                    color: MUTED,
+                  }),
+                  new TextRun({
+                    children: [PageNumber.TOTAL_PAGES],
+                    font: 'Calibri',
+                    size: 16,
+                    bold: true,
+                    color: TEAL_DARK,
+                  }),
+                ],
+              }),
+            ],
+          }),
+        },
+        children: [...coverBlocks, ...bodyBlocks],
+      },
+    ],
+  });
+
+  const buffer = await Packer.toBuffer(doc);
+  const outDocx = path.join(docsDir, 'VokasiLink_DPPL_SDD_Varian_G.docx');
+  fs.writeFileSync(outDocx, buffer);
+  console.log('Wrote DPPL/SDD Word document:', outDocx, `(${Math.round(buffer.length / 1024)} KB)`);
+}
+
 const parts = buildCombinedMarkdown();
 await buildDocx(parts);
+await buildDpplDocx();
 buildProjectLibreXml();

@@ -2,9 +2,37 @@
 ## Platform Ekosistem Pendidikan Vokasi — **VokasiLink Indonesia** (Varian G)
 
 **Acuan Konseptual:**
-1. Jack T. Marchewka, *Information Technology Project Management*, 5th Edition (PLC, SDLC, LLC, MOV, Business Case, EVM, Closure & Value Evaluation).
+1. Jack T. Marchewka, *Information Technology Project Management*, 5th Edition (PLC, SDLC, LLC, MOV, Business Case, Project Charter, EVM, Closure & Value Evaluation).
 2. Project Management Institute (PMI), *A Guide to the Project Management Body of Knowledge (PMBOK® Guide)*, 5th Edition (10 Knowledge Areas).
 3. Regulasi & Standar Konteks Indonesia: UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP), SKKNI / KKNI, KBJI (Klasifikasi Baku Jabatan Indonesia), serta kalender PPDB SMK dan SNBP/SNBT Vokasi.
+4. Dokumen Pendamping Perancangan Teknis: **DPPL / Software Design Document (IEEE 1016)** — `DPPL_SDD_VokasiLink.md` / `VokasiLink_DPPL_SDD_Varian_G.docx`.
+
+---
+
+## Kontrol Dokumen (*Document Control*) & Lembar Pengesahan
+
+### 1. Identitas & Riwayat Revisi Dokumen
+| Atribut | Keterangan |
+| :--- | :--- |
+| **Kode Dokumen** | `VLK-IPMP-2026-VG` |
+| **Versi / Status** | **Versi 2.0 — Final Baseline (Siap Sidang / Project Board)** |
+| **Tanggal Pembaruan** | 15 Desember 2026 |
+| **Pemilik Dokumen** | Project Manager — Konsorsium VokasiLink Indonesia |
+| **Distribusi** | Executive Sponsor, Project Board, Pejabat Penentu Insentif (KPA), Tim Inti TI & Data, DPO, Perwakilan SMK/Kampus Pilot |
+
+| Versi | Tanggal | Ringkasan Perubahan | Penyusun |
+| :---: | :---: | :--- | :--- |
+| `1.0` | Des 2026 | Penyusunan awal IPMP terintegrasi (Soal 1–10), jadwal ProjectLibre `.pod/.xml`, dan prototipe PWA `app/`. | Tim Proyek VokasiLink |
+| `1.1` | Des 2026 | Penambahan analisis urgensi ekonomi kasar (*back-of-the-envelope*) vs BAC Rp1,5 M dan penyelarasan CBA 5 tahun. | Tim Proyek VokasiLink |
+| `2.0` | Des 2026 | Penambahan *Document Control*, *Project Charter* formal standar Marchewka (Bab 1), perbaikan tautan relatif, serta integrasi referensi silang ke dokumen **DPPL / Software Design Document (IEEE 1016)**. | Project Manager |
+
+### 2. Lembar Persetujuan (*Sign-Off*)
+| Peran Tata Kelola | Nama / Jabatan | Status | Tanggal |
+| :--- | :--- | :---: | :---: |
+| **Executive Sponsor (Ketua Board)** | Direktur Eksekutif Konsorsium / Ditjen Vokasi | Menunggu Pengesahan | ____ / ____ / 2026 |
+| **Project Manager (Penyusun)** | Project Manager VokasiLink Indonesia | Diserahkan | 15 / 12 / 2026 |
+| **Senior User Representative** | Perwakilan MKKS SMK, Forum Vokasi & Disdik 3 Provinsi | Menunggu Review | ____ / ____ / 2026 |
+| **Senior Supplier & DPO** | Solution Architect / Tech Lead & Data Protection Officer | Disetujui Teknis | 15 / 12 / 2026 |
 
 ---
 
@@ -13,6 +41,20 @@
 Proyek **VokasiLink Indonesia** diinisiasi oleh konsorsium fiktif pemerintah pusat dan daerah untuk menghubungkan ekosistem **60 SMK, 12 Perguruan Tinggi Vokasi (D1–D4), 180 perusahaan, asosiasi industri, UMKM, inkubator bisnis, dan lembaga pembiayaan** yang melayani sekitar **18.000 lulusan per tahun** di **Jawa Timur, Sulawesi Selatan, dan Nusa Tenggara Timur (NTT)** pada lima sektor prioritas (*manufaktur, pengolahan pangan, maritim, pariwisata, dan layanan digital*).
 
 Masalah inti yang dihadapi ekosistem bukan sekadar "belum adanya portal web", melainkan **asimetri informasi dan ketiadaan umpan balik berbasis hasil**: sekolah/kampus membuka jurusan berdasarkan popularitas atau kapasitas guru, calon siswa/keluarga sulit membandingkan prospek kerja nyata dan biaya, UMKM jarang mengiklankan lowongan formal, *tracer study* tidak konsisten (respons 55%), dan pemerintah membutuhkan dasar bukti yang akuntabel untuk mengarahkan insentif tanpa menelantarkan daerah tertinggal (3T).
+
+### Urgensi Proyek: Perbandingan Biaya Proyek vs Dampak Ekonomi Kasar
+
+Mengapa investasi proyek TI **Rp1,5 miliar** tidak boleh ditunda? Dengan cakupan ekosistem **18.000 lulusan per tahun** dan tingkat kebekerjaan awal 62% (artinya sekitar **38% atau ~6.840 lulusan** belum bekerja/berusaha), perhitungan kasar (*back-of-the-envelope*) yang **sangat konservatif** menunjukkan nilai ekonomi yang jauh melampaui biaya proyek:
+
+| Parameter Perhitungan Kasar | Nilai | Keterangan Konservatif |
+| :--- | :---: | :--- |
+| **Dana Proyek TI (BAC — sekali bangun)** | **Rp1,5 Miliar** | Investasi 8 bulan (termasuk kontingensi 10%) |
+| **Lulusan Menganggur yang Terserap (5% saja)** | **900 lulusan** | `5% × 18.000 lulusan` — jauh lebih konservatif dari target MOV (+8 poin persentase: 62% → 70%) |
+| **Asumsi Gaji Bulanan Minimal** | **Rp2,0 Juta / bulan** | Lebih rendah dari median baseline (Rp3,2 jt) dan mendekati UMR terendah wilayah pilot (NTT Rp2,186 jt) |
+| **Nilai Ekonomi yang Tercipta per Bulan** | **Rp1,8 Miliar / bulan** | `900 lulusan × Rp2.000.000/bulan` |
+| **Perbandingan terhadap Dana Proyek (1 Bulan)** | **120% BAC (+Rp300 Juta)** | **Hanya dalam 1 bulan kerja, nilai ekonomi yang tercipta (Rp1,8 M) sudah mengembalikan seluruh biaya proyek (Rp1,5 M)** |
+
+> **Makna Urgensi:** Cukup 5% lulusan menganggur (900 orang) berhasil memperoleh pekerjaan dengan gaji minimal Rp2 juta/bulan, dalam **1 bulan pertama saja** sudah tercipta nilai ekonomi **Rp1,8 miliar** (setara **Rp21,6 miliar/tahun** jika bertahan 12 bulan). Sebaliknya, setiap 1 bulan penundaan proyek berarti ekosistem kehilangan potensi nilai ekonomi rumah tangga miliaran rupiah. *(Catatan akuntabilitas: angka Rp1,8 miliar/bulan ini merupakan nilai ekonomi sosial/pendapatan rumah tangga lulusan yang tetap dipisahkan dari arus kas fiskal pemerintah dalam analisis CBA Soal 2c.)*
 
 Untuk menjamin **konsistensi penuh lintas Soal 1 hingga Soal 10**, seluruh parameter kunci berikut dikunci dan dijadikan referensi tunggal di seluruh dokumen serta diimplementasikan langsung pada prototipe aplikasi VokasiLink Indonesia:
 

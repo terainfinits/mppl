@@ -2,6 +2,7 @@ export type Province = 'Jawa Timur' | 'Sulawesi Selatan' | 'Nusa Tenggara Timur'
 
 export type UserRole =
   | 'PUBLIC_CANDIDATE'
+  | 'ALUMNI'
   | 'INSTITUTION_OPERATOR'
   | 'PARTNER_UMKM'
   | 'GOV_REGIONAL'
@@ -13,6 +14,8 @@ export interface AuthUser {
   role: UserRole;
   role_label: string;
   institution_id: string | null;
+  program_id?: string | null;
+  nisn_demo_code?: string | null;
   province: string;
   official_nip: string | null;
   verified_ref: string | null;
@@ -49,6 +52,8 @@ export interface Institution {
 export interface ProgramMetrics {
   sample_count: number;
   response_rate_pct: number;
+  embargo_active?: boolean;
+  embargo_private_preview?: boolean;
   ranking_suppressed: boolean;
   guard_reason: string | null;
   employed_or_entrep_pct: number | null;
@@ -82,6 +87,9 @@ export interface ProgramItem {
   active_partners_count: number;
   validated: number;
   embargo_status: string;
+  embargo_until?: string | null;
+  embargo_note?: string | null;
+  embargo_updated_by?: string | null;
   summary_plain: string;
   metrics: ProgramMetrics;
 }
@@ -134,11 +142,40 @@ export interface LocalVacancyRecord {
   opportunity_type: 'KERJA' | 'MAGANG' | 'INKUBASI';
   slots: number;
   verified_ref: string;
+  contact_info?: string;
+  address?: string;
   is_anonymous_forecast: number;
   verification_status?: 'PENDING_VERIFICATION' | 'VERIFIED' | 'REJECTED';
+  vacancy_status?: 'OPEN' | 'FILLED' | 'WITHDRAWN';
   sync_status: 'pending' | 'synced' | 'rejected';
   updated_at_local: string;
   synced_at?: string | null;
+}
+
+export interface ServerVacancyItem {
+  client_uuid: string;
+  partner_name: string;
+  partner_type: 'INDUSTRY' | 'UMKM' | 'INCUBATOR';
+  province: string;
+  sector: string;
+  program_id: string | null;
+  skkni_skill: string;
+  role_title: string;
+  opportunity_type: 'KERJA' | 'MAGANG' | 'INKUBASI';
+  slots: number;
+  verified_ref: string;
+  contact_info?: string;
+  address?: string;
+  is_anonymous_forecast: number;
+  verification_status: 'PENDING_VERIFICATION' | 'VERIFIED' | 'REJECTED';
+  verified_by?: string | null;
+  verified_at?: string | null;
+  submitted_by?: string;
+  vacancy_status?: 'OPEN' | 'FILLED' | 'WITHDRAWN';
+  closed_at?: string | null;
+  closed_by?: string | null;
+  closed_reason?: string | null;
+  synced_at_server?: string;
 }
 
 export const STATUS_OPTIONS: Array<{

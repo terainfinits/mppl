@@ -65,7 +65,7 @@ export function ingestSyncBatch(db, payload, authUser) {
     const clientUuid = String(raw.client_uuid || crypto.randomUUID()).trim();
 
     // RBAC check for tracer submission
-    if (!['INSTITUTION_OPERATOR', 'GOV_CENTRAL'].includes(actor.role)) {
+    if (!['INSTITUTION_OPERATOR', 'GOV_CENTRAL', 'ALUMNI'].includes(actor.role)) {
       rejectedCount++;
       results.tracer.push({
         client_uuid: clientUuid,
@@ -88,13 +88,17 @@ export function ingestSyncBatch(db, payload, authUser) {
       continue;
     }
 
-    // Institution scope lock: Operator SMK A cannot submit tracer data claiming to be SMK B!
-    if (actor.role === 'INSTITUTION_OPERATOR' && actor.institution_id && actor.institution_id !== inst.id) {
+    // Institution scope lock: Operator SMK A or Alumni cannot submit tracer data claiming to be another institution!
+    if (
+      (actor.role === 'INSTITUTION_OPERATOR' || actor.role === 'ALUMNI') &&
+      actor.institution_id &&
+      actor.institution_id !== inst.id
+    ) {
       rejectedCount++;
       results.tracer.push({
         client_uuid: clientUuid,
         status: 'rejected_wrong_institution',
-        reason: `Operator ${actor.institution_id} dilarang menginput data atas nama institusi lain (${inst.id}).`,
+        reason: `${actor.role === 'ALUMNI' ? 'Alumni' : 'Operator'} ${actor.institution_id} dilarang menginput data atas nama institusi lain (${inst.id}).`,
       });
       continue;
     }
@@ -119,6 +123,21 @@ export function ingestSyncBatch(db, payload, authUser) {
         status: 'rejected_unverified_cohort',
         reason:
           'NISN/NIM tidak terdaftar pada Roster Kohort resmi institusi ini (input fiktif / atas nama orang lain ditolak sistem).',
+      });
+      continue;
+    }
+
+    // Alumni self-only lock: Alumni may only submit Tracer Study for their own NISN/NIM!
+    if (
+      actor.role === 'ALUMNI' &&
+      actor.nisn_demo_code &&
+      rosterMatch.nisn_demo_code.toUpperCase() !== String(actor.nisn_demo_code).toUpperCase()
+    ) {
+      rejectedCount++;
+      results.tracer.push({
+        client_uuid: clientUuid,
+        status: 'rejected_other_alumni',
+        reason: `Akun Alumni hanya diperbolehkan mengisi Tracer Study untuk NISN/NIM miliknya sendiri (${actor.nisn_demo_code}).`,
       });
       continue;
     }
@@ -251,12 +270,21 @@ export function ingestSyncBatch(db, payload, authUser) {
       client_uuid, partner_name, partner_type, province, sector, program_id,
       skkni_skill, role_title, opportunity_type, slots, verified_ref,
       is_anonymous_forecast, verification_status, verified_by, verified_at,
-      submitted_by, device_id, sync_source, version, updated_at_local, synced_at_server
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?)
+      submitted_by, contact_info, address, device_id, sync_source, version, updated_at_local, synced_at_server
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?)
   `);
 
   for (const v of vacancyList) {
     const clientUuid = String(v.client_uuid || crypto.randomUUID()).trim();
+    if (!['PARTNER_UMKM', 'INSTITUTION_OPERATOR', 'GOV_REGIONAL', 'GOV_CENTRAL'].includes(actor.role)) {
+      rejectedCount++;
+      results.vacancies.push({
+        client_uuid: clientUuid,
+        status: 'rejected_unauthorized',
+        reason: `Peran ${actor.role} tidak berwenang menginput data lowongan mitra.`,
+      });
+      continue;
+    }
     const existing = getVac.get(clientUuid);
     if (existing) {
       duplicateSkipped++;
@@ -297,6 +325,8 @@ export function ingestSyncBatch(db, payload, authUser) {
       verBy,
       verAt,
       actor.username,
+      String(v.contact_info || '').slice(0, 120),
+      String(v.address || '').slice(0, 220),
       deviceId,
       syncSource,
       v.updated_at_local || now,
@@ -360,7 +390,7 @@ export function createSyncRouter(db) {
 
   router.post(
     '/push',
-    requireRoles('INSTITUTION_OPERATOR', 'PARTNER_UMKM', 'GOV_REGIONAL', 'GOV_CENTRAL'),
+    requireRoles('ALUMNI', 'INSTITUTION_OPERATOR', 'PARTNER_UMKM', 'GOV_REGIONAL', 'GOV_CENTRAL'),
     (req, res) => {
       try {
         const outcome = ingestSyncBatch(db, req.body || {}, req.user);

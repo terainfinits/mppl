@@ -99,7 +99,7 @@ export function createTransferRouter(db) {
   // Import CSV exported offline from an Android phone (Sneakernet Relay) or school Excel
   router.post(
     '/import-csv',
-    requireRoles('INSTITUTION_OPERATOR', 'PARTNER_UMKM', 'GOV_REGIONAL', 'GOV_CENTRAL'),
+    requireRoles('ALUMNI', 'INSTITUTION_OPERATOR', 'PARTNER_UMKM', 'GOV_REGIONAL', 'GOV_CENTRAL'),
     (req, res) => {
       try {
         const { csv_text, device_id, province } = req.body || {};
@@ -128,7 +128,7 @@ export function createTransferRouter(db) {
   // Import JSON portable bundle (.vokasilink.json) exported offline from Android PWA
   router.post(
     '/import-json',
-    requireRoles('INSTITUTION_OPERATOR', 'PARTNER_UMKM', 'GOV_REGIONAL', 'GOV_CENTRAL'),
+    requireRoles('ALUMNI', 'INSTITUTION_OPERATOR', 'PARTNER_UMKM', 'GOV_REGIONAL', 'GOV_CENTRAL'),
     (req, res) => {
       try {
         const bundle = req.body || {};

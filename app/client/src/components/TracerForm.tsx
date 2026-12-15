@@ -29,8 +29,11 @@ export function TracerForm({
   onSaved,
   onGoToSync,
 }: Props) {
+  const isAlumni = currentUser.role === 'ALUMNI';
   const lockedInstitutionId =
-    currentUser.role === 'INSTITUTION_OPERATOR' ? currentUser.institution_id : null;
+    currentUser.role === 'INSTITUTION_OPERATOR' || isAlumni ? currentUser.institution_id : null;
+  const lockedProgramId = isAlumni ? currentUser.program_id || null : null;
+  const lockedNisn = isAlumni ? currentUser.nisn_demo_code || null : null;
 
   const [institutionId, setInstitutionId] = useState<string>(
     lockedInstitutionId || institutions[7]?.id || institutions[0]?.id || 'SMK-NTT-02'
@@ -52,8 +55,12 @@ export function TracerForm({
     [roster, institutionId]
   );
 
-  const [programId, setProgramId] = useState<string>(filteredPrograms[0]?.id || 'PRG-08');
-  const [nisnOrNim, setNisnOrNim] = useState<string>(instRoster[0]?.nisn_demo_code || 'NISN-NTT-001');
+  const [programId, setProgramId] = useState<string>(
+    lockedProgramId || filteredPrograms[0]?.id || 'PRG-08'
+  );
+  const [nisnOrNim, setNisnOrNim] = useState<string>(
+    lockedNisn || instRoster[0]?.nisn_demo_code || 'NISN-NTT-001'
+  );
   const [gradYear, setGradYear] = useState(2026);
   const [waveMonths, setWaveMonths] = useState<3 | 6 | 12 | 24>(6);
   const [ageBand, setAgeBand] = useState<'under_18' | '18_21' | '22_plus'>('under_18');
@@ -66,10 +73,14 @@ export function TracerForm({
   const [savedBanner, setSavedBanner] = useState<string | null>(null);
 
   useEffect(() => {
+    if (lockedNisn) {
+      setNisnOrNim(lockedNisn);
+      return;
+    }
     if (instRoster[0] && !instRoster.some((r) => r.nisn_demo_code === nisnOrNim)) {
       setNisnOrNim(instRoster[0].nisn_demo_code);
     }
-  }, [institutionId, instRoster]);
+  }, [institutionId, instRoster, lockedNisn]);
 
   const selectedInst = institutions.find((i) => i.id === institutionId);
   const activeProgId = filteredPrograms.some((p) => p.id === programId)
@@ -150,9 +161,11 @@ export function TracerForm({
         <div className="bg-gradient-to-r from-cyan-800 to-teal-700 px-5 py-4 text-white">
           <div className="flex items-center justify-between gap-2">
             <div>
-              <h2 className="text-lg font-bold">Form Tracer Study Lapangan (≤3 Menit)</h2>
+              <h2 className="text-lg font-bold">
+                {isAlumni ? 'Form Tracer Study Mandiri Alumni (≤3 Menit)' : 'Form Tracer Study Lapangan (≤3 Menit)'}
+              </h2>
               <p className="text-xs text-cyan-100 mt-0.5">
-                Petugas Sah: <strong>{currentUser.display_name}</strong> • Validasi Roster Kohort Offline Aktif
+                {isAlumni ? 'Alumni Terverifikasi:' : 'Petugas Sah:'} <strong>{currentUser.display_name}</strong> • Validasi Roster Kohort Offline Aktif
               </p>
             </div>
             {isEffectiveOffline && (
@@ -223,9 +236,10 @@ export function TracerForm({
                 Program Keahlian / Prodi
               </label>
               <select
+                disabled={!!lockedProgramId}
                 value={activeProgId}
                 onChange={(e) => setProgramId(e.target.value)}
-                className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm bg-white"
+                className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm bg-white disabled:bg-slate-100 disabled:text-slate-700"
               >
                 {filteredPrograms.length > 0 ? (
                   filteredPrograms.map((p) => (
@@ -253,37 +267,40 @@ export function TracerForm({
 
             <input
               required
+              disabled={!!lockedNisn}
               type="text"
               value={nisnOrNim}
               onChange={(e) => setNisnOrNim(e.target.value)}
               placeholder="Masukkan NISN/NIM resmi dari daftar sekolah..."
-              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-mono bg-white"
+              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-mono bg-white disabled:bg-slate-100 disabled:text-slate-700"
             />
 
             {/* Quick demo chips for valid roster vs fake NISN */}
-            <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
-              <span className="text-slate-500 font-semibold">Contoh Roster Sah:</span>
-              {instRoster.slice(0, 3).map((r) => (
+            {!isAlumni && (
+              <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+                <span className="text-slate-500 font-semibold">Contoh Roster Sah:</span>
+                {instRoster.slice(0, 3).map((r) => (
+                  <button
+                    key={r.cohort_hash}
+                    type="button"
+                    onClick={() => {
+                      setNisnOrNim(r.nisn_demo_code);
+                      setGradYear(r.grad_year);
+                    }}
+                    className="px-2 py-0.5 rounded-md bg-emerald-100 hover:bg-emerald-200 text-emerald-900 font-mono font-semibold"
+                  >
+                    {r.nisn_demo_code}
+                  </button>
+                ))}
                 <button
-                  key={r.cohort_hash}
                   type="button"
-                  onClick={() => {
-                    setNisnOrNim(r.nisn_demo_code);
-                    setGradYear(r.grad_year);
-                  }}
-                  className="px-2 py-0.5 rounded-md bg-emerald-100 hover:bg-emerald-200 text-emerald-900 font-mono font-semibold"
+                  onClick={() => setNisnOrNim('NISN-PALSU-999')}
+                  className="px-2 py-0.5 rounded-md bg-rose-100 hover:bg-rose-200 text-rose-900 font-mono font-semibold"
                 >
-                  {r.nisn_demo_code}
+                  Uji NISN Palsu (NISN-PALSU-999)
                 </button>
-              ))}
-              <button
-                type="button"
-                onClick={() => setNisnOrNim('NISN-PALSU-999')}
-                className="px-2 py-0.5 rounded-md bg-rose-100 hover:bg-rose-200 text-rose-900 font-mono font-semibold"
-              >
-                Uji NISN Palsu (NISN-PALSU-999)
-              </button>
-            </div>
+              </div>
+            )}
 
             {rosterMatch ? (
               <div className="p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 flex items-center gap-2">

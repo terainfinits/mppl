@@ -90,6 +90,8 @@ Untuk menjaga disiplin akuntabilitas publik sesuai instruksi soal, analisis fina
 3. **Perspektif Ekonomi Sosial Total (Pemerintah + Manfaat Ekonomi Lulusan vs Biaya TI):**
    - $\text{NPV}_{\text{sosial}} = \mathbf{+Rp19.321,80\text{ juta}}$; $\text{BCR}_{\text{sosial}} = \mathbf{8,43\times}$ (menegaskan dampak ekonomi regional yang sangat tinggi meski memakai asumsi atribusi konservatif 25%).
 
+> **Uji Kewajaran Urgensi (*Back-of-the-Envelope Check*):** Sebagai perbandingan intuitif terhadap biaya proyek **Rp1,5 miliar** (BAC), apabila VokasiLink membantu hanya **5%** dari **18.000 lulusan/tahun** yang sebelumnya menganggur (**900 lulusan**) mendapatkan pekerjaan dengan gaji konservatif **Rp2 juta/bulan**, maka nilai ekonomi yang dihasilkan mencapai **$5\% \times 18.000 \times \text{Rp2 juta} = \text{Rp1,8 miliar/bulan}$**. Artinya, **hanya dalam 1 bulan pertama bekerja**, nilai ekonomi rumah tangga lulusan (**Rp1,8 miliar**) sudah melampaui seluruh biaya proyek (**Rp1,5 miliar**, surplus +Rp300 juta). Sesuai disiplin akuntabilitas di atas, angka ini diklasifikasikan pada **Pos 3 (Manfaat Ekonomi Lulusan)** dan tidak dicampur ke arus kas fiskal pemerintah.
+
 ---
 
 ## 2d. Analisis Sensitivitas (*Sensitivity Analysis*)

@@ -1,4 +1,5 @@
 import express from 'express';
+import { requireRoles } from '../auth.js';
 import { STATUS_DEFINITIONS, evaluateSampleGuard, wilsonCI } from '../privacy.js';
 
 export function median(values) {
@@ -8,7 +9,7 @@ export function median(values) {
   return nums.length % 2 !== 0 ? nums[mid] : Math.round(((nums[mid - 1] + nums[mid]) / 2) * 10) / 10;
 }
 
-export function computeProgramCatalog(db, filters = {}) {
+export function computeProgramCatalog(db, filters = {}, viewer = null) {
   const programs = db
     .prepare(
       `SELECT p.*, i.name AS institution_name, i.level AS institution_level,
@@ -56,6 +57,15 @@ export function computeProgramCatalog(db, filters = {}) {
     }
 
     const guard = evaluateSampleGuard(n, responseRatePct);
+    const isEmbargoed = p.embargo_status === 'EMBARGO_14_DAYS' || p.embargo_status === 'EMBARGO';
+    const canPreviewPrivate =
+      viewer &&
+      (viewer.role === 'GOV_CENTRAL' ||
+        viewer.role === 'GOV_REGIONAL' ||
+        (viewer.role === 'INSTITUTION_OPERATOR' && viewer.institution_id === p.institution_id));
+    const hideForEmbargo = isEmbargoed && !canPreviewPrivate;
+    const hideMetrics = guard.ranking_suppressed || hideForEmbargo;
+
     const employedPct = n > 0 ? Math.round((employedCount / n) * 1000) / 10 : null;
     const compMatchPct = employedCount > 0 ? Math.round((matchCount / employedCount) * 1000) / 10 : null;
     const medMonths = median(monthsArr);
@@ -63,23 +73,29 @@ export function computeProgramCatalog(db, filters = {}) {
     const umrRatio = medIncome && p.umr_idr ? Math.round((medIncome / p.umr_idr) * 100) / 100 : null;
     const ci = wilsonCI(employedCount, n);
 
+    const guardReason = hideForEmbargo
+      ? `Dalam Masa Embargo Verifikasi 14 Hari${p.embargo_until ? ` (s.d. ${p.embargo_until.slice(0, 10)})` : ''} — sekolah/kampus sedang meninjau draf data sebelum publikasi (Soal 3d).`
+      : guard.guard_reason;
+
     return {
       ...p,
       metrics: {
         sample_count: n,
         response_rate_pct: responseRatePct,
-        ranking_suppressed: guard.ranking_suppressed,
-        guard_reason: guard.guard_reason,
-        // When n < 30, hide single-point ranking score to prevent misleading rankings (Soal 8c)
-        employed_or_entrep_pct: guard.ranking_suppressed ? null : employedPct,
-        employed_ci_95: guard.ranking_suppressed ? null : ci,
-        competency_match_pct: guard.ranking_suppressed ? null : compMatchPct,
-        median_months_to_job: guard.ranking_suppressed ? null : medMonths,
-        median_income_idr: guard.ranking_suppressed ? null : medIncome,
-        umr_ratio: guard.ranking_suppressed ? null : umrRatio,
-        study_lanjut_pct: n > 0 ? Math.round((studyOnlyCount / n) * 1000) / 10 : null,
+        embargo_active: isEmbargoed,
+        embargo_private_preview: isEmbargoed && Boolean(canPreviewPrivate),
+        ranking_suppressed: hideMetrics,
+        guard_reason: guardReason,
+        // Hide single-point metrics when n < 30 OR when program is under 14-day verification embargo for public viewers
+        employed_or_entrep_pct: hideMetrics ? null : employedPct,
+        employed_ci_95: hideMetrics ? null : ci,
+        competency_match_pct: hideMetrics ? null : compMatchPct,
+        median_months_to_job: hideMetrics ? null : medMonths,
+        median_income_idr: hideMetrics ? null : medIncome,
+        umr_ratio: hideMetrics ? null : umrRatio,
+        study_lanjut_pct: hideForEmbargo ? null : n > 0 ? Math.round((studyOnlyCount / n) * 1000) / 10 : null,
         business_tracked: bizTotal,
-        business_survival_pct: bizTotal >= 5 ? Math.round((bizSurvived / bizTotal) * 1000) / 10 : null,
+        business_survival_pct: hideForEmbargo ? null : bizTotal >= 5 ? Math.round((bizSurvived / bizTotal) * 1000) / 10 : null,
       },
     };
   });
@@ -106,24 +122,77 @@ export function createCatalogRouter(db) {
   });
 
   router.get('/catalog', (req, res) => {
-    const items = computeProgramCatalog(db, {
-      province: req.query.province,
-      sector: req.query.sector,
-      level: req.query.level,
-    });
+    const items = computeProgramCatalog(
+      db,
+      {
+        province: req.query.province,
+        sector: req.query.sector,
+        level: req.query.level,
+      },
+      req.user || null
+    );
     res.json({
       generated_at: new Date().toISOString(),
       small_sample_threshold: 30,
       policy_note:
-        'Peringkat otomatis dinonaktifkan untuk program dengan sampel n < 30 atau respons < 50% (Safeguard Kualitas Data Soal 8c). Data pribadi siswa SMK (<18 th) tidak dipublikasikan (UU PDP).',
+        'Peringkat otomatis dinonaktifkan untuk program dengan sampel n < 30, respons < 50%, atau sedang dalam Embargo Verifikasi 14 Hari (Soal 3d & 8c). Data pribadi siswa SMK (<18 th) tidak dipublikasikan (UU PDP).',
       programs: items,
     });
   });
 
+  // 14-Day Verification Embargo Toggle (Soal 3d & 5b — Own School or Gov Official)
+  router.post(
+    '/programs/:id/embargo',
+    requireRoles('INSTITUTION_OPERATOR', 'GOV_REGIONAL', 'GOV_CENTRAL'),
+    (req, res) => {
+      const { id } = req.params;
+      const { embargo_status, embargo_note } = req.body || {};
+      const nextStatus = String(embargo_status || '').toUpperCase();
+
+      if (!['EMBARGO_14_DAYS', 'PUBLISHED'].includes(nextStatus)) {
+        return res.status(400).json({ error: 'embargo_status harus EMBARGO_14_DAYS atau PUBLISHED.' });
+      }
+
+      const existing = db.prepare('SELECT * FROM programs WHERE id = ?').get(id);
+      if (!existing) {
+        return res.status(404).json({ error: 'Program tidak ditemukan.' });
+      }
+
+      if (req.user.role === 'INSTITUTION_OPERATOR' && existing.institution_id !== req.user.institution_id) {
+        return res.status(403).json({
+          error: 'AKSES DITOLAK (INSTITUTION SCOPE LOCK)',
+          detail: 'Operator SMK/Kampus hanya dapat mengatur Embargo 14 Hari untuk program miliknya sendiri.',
+        });
+      }
+
+      const now = Date.now();
+      const embargoUntil =
+        nextStatus === 'EMBARGO_14_DAYS' ? new Date(now + 14 * 24 * 60 * 60 * 1000).toISOString() : null;
+      const actorLabel = `${req.user.display_name} (${req.user.username})`;
+
+      db.prepare(
+        `UPDATE programs
+         SET embargo_status = ?, embargo_until = ?, embargo_note = ?, embargo_updated_by = ?
+         WHERE id = ?`
+      ).run(
+        nextStatus,
+        embargoUntil,
+        nextStatus === 'EMBARGO_14_DAYS'
+          ? String(embargo_note || 'Sedang dalam peninjauan verifikasi 14 hari oleh pimpinan sekolah/kampus').slice(0, 180)
+          : null,
+        actorLabel,
+        id
+      );
+
+      const updated = computeProgramCatalog(db, {}, req.user).find((x) => x.id === id);
+      res.json({ ok: true, program: updated });
+    }
+  );
+
   // Single offline bootstrap payload cached by Android PWA during Field Provisioning
-  router.get('/bootstrap', (_req, res) => {
+  router.get('/bootstrap', (req, res) => {
     const institutions = db.prepare('SELECT * FROM institutions ORDER BY province, name').all();
-    const programs = computeProgramCatalog(db);
+    const programs = computeProgramCatalog(db, {}, req.user || null);
     const recentVacancies = db
       .prepare('SELECT * FROM partner_vacancies ORDER BY synced_at_server DESC LIMIT 40')
       .all();

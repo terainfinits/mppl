@@ -58,7 +58,8 @@ export async function checkStoragePersistence(): Promise<StorageHealth> {
 export async function bootstrapOfflineCache(simulatedOffline: boolean): Promise<boolean> {
   if (simulatedOffline || !navigator.onLine) return false;
   try {
-    const res = await fetch('/api/bootstrap', { cache: 'no-store' });
+    const headers = await getAuthHeaders();
+    const res = await fetch('/api/bootstrap', { cache: 'no-store', headers });
     if (!res.ok) return false;
     const data = await res.json();
     if (Array.isArray(data.institutions) && data.institutions.length > 0) {
