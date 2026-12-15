@@ -1,0 +1,10 @@
+{
+  "name": "vokasilink-doc-builder",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "docx": "^9.5.1",
+    "pptxgenjs": "^3.12.0"
+  }
+}

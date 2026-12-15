@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Runtime SQLite database (otomatis dibuat ulang saat server dijalankan)
+app/server/data/*.db
+app/server/data/*.db-wal
+app/server/data/*.db-shm
+
+# Logs & OS artifacts
+*.log
+.DS_Store
+Thumbs.db
+*.tmp
+~$*.docx
+~$*.pptx
